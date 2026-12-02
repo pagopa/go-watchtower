@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" alt="Watchtower" width="120" height="120">
+  <img src="docs/assets/logo.svg" alt="Logo di Watchtower" width="112" height="112">
 </p>
 
 <h1 align="center">GO Watchtower</h1>

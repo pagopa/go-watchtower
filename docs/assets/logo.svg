@@ -1,23 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 4 54 54">
-  <!-- The mark of the side bar (WatchtowerMark), close to its edges. The browser draws it outside the page, where the
-       tokens do not reach: the colors are those of accent and, on a dark browser, of accent-fg in tokens.css. -->
-  <style>
-    svg {
-      color: #4f46e5;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      svg {
-        color: #a5b4fc;
-      }
-    }
-  </style>
-  <path d="M26 15L32 10L38 15ZM24 15H40V24H24ZM27.5 18H36.5V21H27.5ZM27 24H37L40 54H24ZM18 54H46V57.5H18Z" fill="currentColor" fill-rule="evenodd" />
-  <path
-    d="M19.7 10.9A15 15 0 0 0 19.7 28.1M44.3 10.9A15 15 0 0 1 44.3 28.1M13.98 6.88A22 22 0 0 0 13.98 32.12M50.02 6.88A22 22 0 0 1 50.02 32.12"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="3.5"
-    stroke-linecap="round"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Watchtower</title>
+  <rect width="1024" height="1024" rx="230" fill="#0B5ED7"/>
+  <g transform="translate(172.8 179.7) scale(10.6)">
+    <path d="M26 15L32 10L38 15ZM24 15H40V24H24ZM27 24H37L40 54H24ZM18 54H46V57.5H18Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="27.5" y="18" width="9" height="3" rx="1.5" fill="#0B5ED7"/>
+    <path d="M19.7 10.9A15 15 0 0 0 19.7 28.1M44.3 10.9A15 15 0 0 1 44.3 28.1" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M13.98 6.88A22 22 0 0 0 13.98 32.12M50.02 6.88A22 22 0 0 1 50.02 32.12" fill="none" stroke="#62D0FF" stroke-width="4.6" stroke-linecap="round"/>
+  </g>
 </svg>
