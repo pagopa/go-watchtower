@@ -70,5 +70,6 @@ scripts/deploy-backend.sh
 scripts/deploy-frontend.sh
 scripts/deploy-slack-ingestor.sh
 scripts/migrate-prod.sh
+scripts/remote-deploy.sh
 scripts/db-sync.sh
 docs/evolutions/*

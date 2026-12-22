@@ -72,12 +72,12 @@ Ogni script di deploy esegue login su ECR, `docker buildx build` dell'immagine, 
 | `pnpm deploy:frontend`        | Come sopra, per il servizio `frontend`                                          |
 | `pnpm deploy:slack-ingestor`  | `aws lambda update-function-code` con la nuova immagine, poi attende la fine dell'aggiornamento |
 
-Se un passaggio sull'EC2 fallisce, o il container non diventa sano, lo script mostra l'output remoto e termina con errore. La logica comune a backend e frontend è in `scripts/remote-deploy.sh`.
+Se un passaggio sull'EC2 fallisce, o il container non diventa sano, lo script mostra l'output remoto e termina con errore.
 
 Il ruolo IAM dell'EC2 deve poter fare login a ECR (`ecr:GetAuthorizationToken`) e scaricare le immagini di backend e frontend.
 
 > [!IMPORTANT]
-> Gli script in `scripts/deploy-*.sh`, `scripts/migrate-prod.sh` e `scripts/db-sync.sh` contengono riferimenti all'infrastruttura e **non sono versionati**: vanno richiesti al team. Lo stesso vale per `.env.prod`.
+> Gli script in `scripts/deploy-*.sh`, `scripts/remote-deploy.sh` (funzioni comuni a backend e frontend), `scripts/migrate-prod.sh` e `scripts/db-sync.sh` contengono riferimenti all'infrastruttura e **non sono versionati**: vanno richiesti al team. Lo stesso vale per `.env.prod`.
 
 ### Attenzione a `NEXT_PUBLIC_API_URL`
 
