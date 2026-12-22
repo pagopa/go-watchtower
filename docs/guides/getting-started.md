@@ -6,7 +6,7 @@ Questa guida porta da un clone pulito a frontend e backend in esecuzione in loca
 
 ## Prerequisiti
 
-- **Node.js 24** o superiore
+- **Node.js 26** o superiore
 - **pnpm 10.28** o superiore (`npm install -g pnpm`)
 - **Docker** e Docker Compose (per PostgreSQL in locale, o per l'intero stack)
 - In alternativa a Docker: **PostgreSQL 18** con l'estensione `pg_trgm` disponibile (usata dagli indici di ricerca)

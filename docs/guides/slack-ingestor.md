@@ -2,7 +2,7 @@
 
 [← Torna al README](../../README.md)
 
-`packages/slack-ingestor` è una Lambda (immagine container `nodejs:22-arm64`) che, a ogni esecuzione, per ogni canale del registro:
+`packages/slack-ingestor` è una Lambda (immagine container `nodejs:26-arm64`) che, a ogni esecuzione, per ogni canale del registro:
 
 1. legge il cursore salvato in `slack_channel_cursors`;
 2. scarica a pagine i messaggi successivi;

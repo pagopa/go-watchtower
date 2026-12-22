@@ -29,9 +29,9 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 
 | Immagine        | Dockerfile                            | Base                              | Particolarità                                                       |
 | --------------- | ------------------------------------- | --------------------------------- | ------------------------------------------------------------------- |
-| Backend         | `packages/backend/Dockerfile`         | `node:24-alpine`                  | Multi-stage; utente non root; CA bundle RDS; `entrypoint.sh` esegue `prisma migrate deploy` |
-| Frontend        | `packages/frontend/Dockerfile`        | `node:24-alpine`                  | Build `standalone`; `NEXT_PUBLIC_API_URL` e `BUILD_ID` come build arg |
-| Slack ingestor  | `packages/slack-ingestor/Dockerfile`  | `public.ecr.aws/lambda/nodejs:22-arm64` | `pnpm deploy --prod` per un `node_modules` piatto               |
+| Backend         | `packages/backend/Dockerfile`         | `node:26-alpine`                  | Multi-stage; utente non root; CA bundle RDS; `entrypoint.sh` esegue `prisma migrate deploy` |
+| Frontend        | `packages/frontend/Dockerfile`        | `node:26-alpine`                  | Build `standalone`; `NEXT_PUBLIC_API_URL` e `BUILD_ID` come build arg |
+| Slack ingestor  | `packages/slack-ingestor/Dockerfile`  | `public.ecr.aws/lambda/nodejs:26-arm64` | `pnpm deploy --prod` per un `node_modules` piatto               |
 
 Tutte le build partono dalla **root** del repository (`context: .`).
 

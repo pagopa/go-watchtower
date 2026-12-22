@@ -47,7 +47,7 @@ Gli allarmi arrivano dai canali Slack di monitoraggio e vengono trasformati in *
 
 ## Avvio rapido
 
-Servono Node.js 24+, pnpm 10.28+ e Docker.
+Servono Node.js 26+, pnpm 10.28+ e Docker.
 
 ```bash
 pnpm install
