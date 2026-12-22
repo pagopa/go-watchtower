@@ -5,6 +5,12 @@ import { firedAtFromSlackTimestamp } from "./slack-timestamp.js";
 const TRANSITIONED_TO_ALARM_RE = /\btransitioned\s+to\s+ALARM\b/i;
 const STATE_CHANGE_TO_ALARM_RE = /\bState Change:\s*(?:OK|INSUFFICIENT_DATA)\s*->\s*ALARM\b/i;
 
+/** Header of the current JSM card: `Alert #132335 · :red_circle: Open · P3` (JSM puts an invisible character after `#`). */
+const CARD_HEADER_RE = /^Alert #\W*\d+\s+·\s+.+\s+·\s+P[1-5]$/u;
+
+/** Description on the same line as its label, as the current JSM card shows it once expanded. */
+const INLINE_DESCRIPTION_RE = /^[>\s]*(?::[\w+-]+:\s*)?Description:[ \t]+(\S[\s\S]*)$/m;
+
 /**
  * Parser for Jira Service Management ChatOps alert cards.
  *
@@ -12,6 +18,9 @@ const STATE_CHANGE_TO_ALARM_RE = /\bState Change:\s*(?:OK|INSUFFICIENT_DATA)\s*-
  * `attachments[0].blocks`, but we also support top-level blocks and legacy
  * attachment title/text fallbacks. The alarm title mirrors Opsgenie:
  *   `Alert #112717: ALARM: "alarm-name" in EU (Milan)`
+ *
+ * Since 2026-12-22 the card has a header block with number, status and
+ * priority, and hides the description behind a "Show description" button.
  */
 export const parseJiraServiceManagement: ParserFn = (
   message: Message,
@@ -51,7 +60,10 @@ export const parseJiraServiceManagement: ParserFn = (
 
   const rawDescription = extractDescription(texts);
   const { description, reason } = splitDescriptionAndReason(rawDescription);
-  if (!isAlarmTransition(rawDescription, reason)) {
+  // A card with a collapsed description cannot show the transition: its header
+  // tells it apart from the notices about an alert, which must be skipped.
+  const isCollapsedCard = rawDescription === null && hasCardHeader(message);
+  if (!isCollapsedCard && !isAlarmTransition(rawDescription, reason)) {
     return null;
   }
 
@@ -103,6 +115,15 @@ function isJiraServiceManagementSource(message: Message): boolean {
   ));
 }
 
+function hasCardHeader(message: Message): boolean {
+  const blocks: unknown[] = message.blocks ?? [];
+  return blocks.some((block) => {
+    if (!isRecord(block) || block["type"] !== "header") return false;
+    const text = (block as SlackBlock).text?.text;
+    return typeof text === "string" && CARD_HEADER_RE.test(text.trim());
+  });
+}
+
 function collectSourceTexts(message: Message): string[] {
   const texts: string[] = [];
   const rawMessage = message as Record<string, unknown>;
@@ -134,7 +155,10 @@ function collectSourceTexts(message: Message): string[] {
 function collectMessageTexts(message: Message): string[] {
   const texts: string[] = [];
 
-  pushText(texts, message.text);
+  // The text of a card with a header is a one-line summary of its blocks.
+  if (!hasCardHeader(message)) {
+    pushText(texts, message.text);
+  }
 
   const attachments = message.attachments as SlackAttachment[] | undefined;
   for (const attachment of attachments ?? []) {
@@ -207,6 +231,9 @@ function extractDescription(texts: string[]): string | null {
     const normalized = normalizeSlackText(text);
     const labeled = extractLabeledDescription(normalized);
     if (labeled) return labeled;
+
+    const inline = normalized.match(INLINE_DESCRIPTION_RE)?.[1];
+    if (inline) return stripFooter(inline.replace(/^>\s?/gm, ""));
 
     if (normalizeLabel(normalized) === "description") {
       const followingValue = extractFollowingDescriptionValue(texts, index + 1);
