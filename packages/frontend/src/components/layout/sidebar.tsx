@@ -383,7 +383,7 @@ export function Sidebar() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <div className="flex flex-col items-center gap-0.5 cursor-default">
-                  <span className="font-[family-name:var(--font-cinzel)] text-sm font-bold tracking-tight text-sidebar-foreground/50">
+                  <span className="text-sm font-bold tracking-tight text-sidebar-foreground/50">
                     W
                   </span>
                   <span className="text-[9px] font-mono text-sidebar-foreground/25">
@@ -400,7 +400,7 @@ export function Sidebar() {
             </Tooltip>
           ) : (
             <div className="select-none">
-              <p className="font-[family-name:var(--font-cinzel)] text-[13px] font-bold tracking-wide text-sidebar-foreground/50">
+              <p className="text-[13px] font-bold tracking-wide text-sidebar-foreground/50">
                 Watchtower
               </p>
               <p className="mt-0.5 text-[11px] text-sidebar-foreground/30">

@@ -8,7 +8,6 @@
 @theme {
   /* Font families */
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cinzel), serif;
 
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));

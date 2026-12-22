@@ -68,9 +68,13 @@ Ogni script di deploy esegue login su ECR, `docker buildx build` dell'immagine, 
 
 | Comando                       | Dopo il push                                                                    |
 | ----------------------------- | ------------------------------------------------------------------------------- |
-| `pnpm deploy:backend`         | Invia via SSM a EC2 `docker compose pull` + `up -d` del servizio `backend`      |
+| `pnpm deploy:backend`         | Invia via SSM a EC2 `docker compose pull` + `up -d` del servizio `backend` e attende che sia sano |
 | `pnpm deploy:frontend`        | Come sopra, per il servizio `frontend`                                          |
-| `pnpm deploy:slack-ingestor`  | `aws lambda update-function-code` con la nuova immagine                         |
+| `pnpm deploy:slack-ingestor`  | `aws lambda update-function-code` con la nuova immagine, poi attende la fine dell'aggiornamento |
+
+Se un passaggio sull'EC2 fallisce, o il container non diventa sano, lo script mostra l'output remoto e termina con errore. La logica comune a backend e frontend è in `scripts/remote-deploy.sh`.
+
+Il ruolo IAM dell'EC2 deve poter fare login a ECR (`ecr:GetAuthorizationToken`) e scaricare le immagini di backend e frontend.
 
 > [!IMPORTANT]
 > Gli script in `scripts/deploy-*.sh`, `scripts/migrate-prod.sh` e `scripts/db-sync.sh` contengono riferimenti all'infrastruttura e **non sono versionati**: vanno richiesti al team. Lo stesso vale per `.env.prod`.
@@ -78,6 +82,10 @@ Ogni script di deploy esegue login su ECR, `docker buildx build` dell'immagine, 
 ### Attenzione a `NEXT_PUBLIC_API_URL`
 
 `NEXT_PUBLIC_API_URL` viene **incorporata nel bundle al momento della build** del frontend. Se cambia l'URL pubblico dell'API, l'immagine del frontend va ricostruita.
+
+### Log dei container
+
+`docker-compose.prod.yml` limita i log a 5 file da 50 MB per container. L'EC2 usa la **propria copia** del file in `/home/ec2-user/go-watchtower`: gli script di deploy non la aggiornano, quindi le modifiche al compose vanno riportate lì a mano.
 
 ### Script operativi
 

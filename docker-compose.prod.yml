@@ -1,3 +1,10 @@
+# Senza limiti i log dei container crescono fino a riempire il disco dell'EC2.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "5"
+
 services:
   backend:
     image: ${ECR_REGISTRY}/go-watchtower/backend:latest
@@ -6,6 +13,7 @@ services:
       dockerfile: packages/backend/Dockerfile
     container_name: go-watchtower-backend
     restart: unless-stopped
+    logging: *default-logging
     ports:
       - "3001:3000"
     environment:
@@ -41,6 +49,7 @@ services:
         NEXT_PUBLIC_API_URL: "http://${EC2_HOST}:3001"
     container_name: go-watchtower-frontend
     restart: unless-stopped
+    logging: *default-logging
     ports:
       - "80:3000"
     environment:

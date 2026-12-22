@@ -1,23 +1,17 @@
 import type { Metadata } from 'next'
-import { Figtree, Cinzel } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Toaster } from 'sonner'
 import { AuthProvider } from '@/providers/auth-provider'
 import { QueryProvider } from '@/providers/query-provider'
 import { ThemeProvider } from '@/providers/theme-provider'
 import './globals.css'
 
-const figtree = Figtree({
-  subsets: ['latin'],
+// Self-hosted so that the build does not depend on Google Fonts being reachable.
+const figtree = localFont({
+  src: './fonts/figtree-variable.woff2',
   variable: '--font-figtree',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700', '800'],
-})
-
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  variable: '--font-cinzel',
-  display: 'swap',
-  weight: ['400', '700', '900'],
+  weight: '300 900',
 })
 
 const appEnv = process.env.NEXT_PUBLIC_APP_ENV
@@ -37,8 +31,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="it" suppressHydrationWarning>
-      <body className={`${figtree.variable} ${cinzel.variable} font-sans`}>
+    // The font variable must be on <html>: the Tailwind theme reads it from :root.
+    <html lang="it" className={figtree.variable} suppressHydrationWarning>
+      <body className="font-sans">
         <ThemeProvider>
           <QueryProvider>
             <AuthProvider>

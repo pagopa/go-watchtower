@@ -175,7 +175,7 @@ function LoginFormContent() {
               >
                 PagoPa · GO Team
               </p>
-              <h1 className="font-display text-4xl font-bold uppercase leading-none tracking-[0.06em] text-white">
+              <h1 className="text-4xl font-bold uppercase leading-none tracking-[0.06em] text-white">
                 Watchtower
               </h1>
               <p
@@ -235,7 +235,7 @@ function LoginFormContent() {
           {/* Mobile logo */}
           <div className="lg:hidden flex flex-col items-center mb-10 fade-up-1">
             <Image src="/logo1.png" alt="" width={64} height={64} className="mb-3" priority />
-            <h1 className="font-display text-lg font-bold tracking-[0.06em] uppercase" style={{ color: '#111827' }}>
+            <h1 className="text-lg font-bold tracking-[0.06em] uppercase" style={{ color: '#111827' }}>
               Watchtower
             </h1>
           </div>
