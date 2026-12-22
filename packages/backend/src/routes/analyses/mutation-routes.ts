@@ -11,6 +11,7 @@ import {
   SystemEventActions,
   SystemEventResources,
 } from "@go-watchtower/shared";
+import { decodeBody } from "../../lib/decode-body.js";
 import { requirePermission } from "../../lib/require-permission.js";
 import { getPermissionScope } from "../../services/permission.service.js";
 import { scoreAnalysis } from "../../services/analysis-scoring.service.js";
@@ -50,6 +51,7 @@ export async function registerAnalysisMutationRoutes(
         app.authenticate,
         requirePermission(SystemComponent.ALARM_ANALYSIS, "write"),
       ],
+      preValidation: decodeBody,
       schema: {
         tags: ["analyses"],
         summary: "Create a new analysis",
@@ -251,6 +253,7 @@ export async function registerAnalysisMutationRoutes(
     {
       config: { rateLimit: false },
       onRequest: [app.authenticate],
+      preValidation: decodeBody,
       schema: {
         tags: ["analyses"],
         summary: "Update an analysis",
@@ -596,7 +599,7 @@ export async function registerAnalysisMutationRoutes(
                 finalActionIds: beforeFinalActionIds,
                 links: beforeLinks,
                 trackingIds: beforeTrackingIds,
-              } as Record<string, unknown>,
+              },
               {
                 analysisType: analysis.analysisType,
                 status: analysis.status,
@@ -615,7 +618,7 @@ export async function registerAnalysisMutationRoutes(
                 finalActionIds: afterFinalActionIds,
                 links: afterLinks,
                 trackingIds: afterTrackingIds,
-              } as Record<string, unknown>,
+              },
             ),
           },
         });

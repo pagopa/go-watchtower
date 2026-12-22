@@ -114,15 +114,24 @@ const DEFAULT_FILTERS: AlarmEventFiltersState = {
 
 const ALARM_EVENT_COLUMNS = COLUMN_REGISTRY.alarmEvents
 
-export function AlarmEventsPageWrapper() {
+function PageSkeleton() {
   return (
-    <Suspense fallback={
-      <div className="space-y-6">
-        <Skeleton className="h-8 w-48" />
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-64 w-full" />
-      </div>
-    }>
+    <div className="space-y-6">
+      <Skeleton className="h-8 w-48" />
+      <Skeleton className="h-24 w-full" />
+      <Skeleton className="h-64 w-full" />
+    </div>
+  )
+}
+
+export function AlarmEventsPageWrapper() {
+  // Wait for the saved filters: on a browser refresh the page would otherwise
+  // start with the default ones.
+  const { isReady } = usePreferences()
+  if (!isReady) return <PageSkeleton />
+
+  return (
+    <Suspense fallback={<PageSkeleton />}>
       <AlarmEventsPageContent />
     </Suspense>
   )
@@ -165,10 +174,20 @@ function AlarmEventsPageContent() {
   }, [filtersOverride, preferences.savedFilters])
 
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pendingSaveRef = useRef<(() => void) | null>(null)
 
-  // Flush pending debounced save on unmount
-  useEffect(() => () => {
-    if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+  // Flush pending debounced save on unmount and on browser refresh/close
+  useEffect(() => {
+    const flush = () => {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+      pendingSaveRef.current?.()
+      pendingSaveRef.current = null
+    }
+    window.addEventListener('pagehide', flush)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      flush()
+    }
   }, [])
 
   const persistFilters = useCallback(
@@ -209,7 +228,7 @@ function AlarmEventsPageContent() {
   const [analysisFormOpen, setAnalysisFormOpen] = useState(false)
   const [analysisInitialValues, setAnalysisInitialValues] = useState<Partial<AnalysisFormData> | undefined>(undefined)
   const [analysisProductId, setAnalysisProductId] = useState('')
-  const [analysisSourceEventId, setAnalysisSourceEventId] = useState<string | null>(null)
+  const [analysisSourceEventIds, setAnalysisSourceEventIds] = useState<string[]>([])
   const [associateDialogOpen, setAssociateDialogOpen] = useState(false)
   const [associateEvent, setAssociateEvent] = useState<AlarmEvent | null>(null)
   const [unlinkEvent, setUnlinkEvent] = useState<AlarmEvent | null>(null)
@@ -224,9 +243,9 @@ function AlarmEventsPageContent() {
   const [bulkAssociateOpen, setBulkAssociateOpen] = useState(false)
   const [bulkUnlinkOpen, setBulkUnlinkOpen] = useState(false)
 
-  // Bulk associate is available only when ALL selected events share the same
-  // alarm name, product, and environment — and all have a cataloged alarm.
-  const canBulkAssociate = useMemo(() => {
+  // Bulk create and associate are available only when ALL selected events share the
+  // same alarm name, product, and environment, and all have a cataloged alarm.
+  const isSameAlarmSelection = useMemo(() => {
     if (selectedEvents.length < 1) return false
     const first = selectedEvents[0]
     if (!first.alarmId || !first.alarm) return false
@@ -504,8 +523,10 @@ function AlarmEventsPageContent() {
     setPage(1)
     clearSelection()
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+    pendingSaveRef.current = () => persistFilters(newFilters as unknown as Record<string, unknown>)
     saveTimerRef.current = setTimeout(() => {
-      persistFilters(newFilters as unknown as Record<string, unknown>)
+      pendingSaveRef.current?.()
+      pendingSaveRef.current = null
     }, 1000)
   }, [clearSelection, persistFilters])
 
@@ -514,6 +535,7 @@ function AlarmEventsPageContent() {
     setPage(1)
     clearSelection()
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+    pendingSaveRef.current = null
     persistFilters({})
   }, [clearSelection, persistFilters])
 
@@ -597,7 +619,7 @@ function AlarmEventsPageContent() {
   const handleCreateAnalysisFromEvent = useCallback((event: AlarmEvent) => {
     setShowDetailPanel(false)
     setAnalysisProductId(event.product.id)
-    setAnalysisSourceEventId(event.id)
+    setAnalysisSourceEventIds([event.id])
     setAnalysisInitialValues({
       analysisDate: isoToRomeLocal(new Date().toISOString()),
       firstAlarmAt: isoToUTCLocal(event.firedAt),
@@ -610,10 +632,28 @@ function AlarmEventsPageContent() {
     setAnalysisFormOpen(true)
   }, [])
 
+  const handleBulkCreateAnalysis = useCallback(() => {
+    const [first] = selectedEvents
+    if (!first) return
+    const firedAts = selectedEvents.map((e) => e.firedAt).sort()
+    setAnalysisProductId(first.product.id)
+    setAnalysisSourceEventIds(selectedEvents.map((e) => e.id))
+    setAnalysisInitialValues({
+      analysisDate: isoToRomeLocal(new Date().toISOString()),
+      firstAlarmAt: isoToUTCLocal(firedAts[0]),
+      lastAlarmAt:  isoToUTCLocal(firedAts[firedAts.length - 1]),
+      alarmId:      first.alarmId ?? '',
+      environmentId: first.environment.id,
+      occurrences:  selectedEvents.length,
+      isOnCall:     selectedEvents.some((e) => e.priority.countsAsOnCall),
+    })
+    setAnalysisFormOpen(true)
+  }, [selectedEvents])
+
   const handleCreateIgnorableAnalysisFromEvent = useCallback((event: AlarmEvent) => {
     setShowDetailPanel(false)
     setAnalysisProductId(event.product.id)
-    setAnalysisSourceEventId(event.id)
+    setAnalysisSourceEventIds([event.id])
     setAnalysisInitialValues({
       analysisDate: isoToRomeLocal(new Date().toISOString()),
       firstAlarmAt: isoToUTCLocal(event.firedAt),
@@ -648,17 +688,28 @@ function AlarmEventsPageContent() {
         status: formData.status as CreateAlarmAnalysisData['status'],
       }
       const analysis = await api.createAnalysis(analysisProductId, data)
-      // Link the alarm event to the new analysis
-      if (analysisSourceEventId) {
-        await api.linkAlarmEventAnalysis(analysisSourceEventId, analysis.id)
+      // Link the alarm events. A failed link must not fail the mutation: the analysis
+      // already exists, and submitting the form again would create a duplicate.
+      let failedLinks = 0
+      for (const eventId of analysisSourceEventIds) {
+        try {
+          await api.linkAlarmEventAnalysis(eventId, analysis.id)
+        } catch {
+          failedLinks++
+        }
       }
-      return analysis
+      return { linked: analysisSourceEventIds.length - failedLinks, failedLinks }
     },
-    onSuccess: () => {
+    onSuccess: ({ linked, failedLinks }) => {
       invalidate(queryClient, 'alarmEvents', 'analyses')
-      toast.success('Analisi creata e evento associato')
+      if (failedLinks > 0) {
+        toast.error(`Analisi creata, ma ${failedLinks} eventi non sono stati associati`)
+      } else {
+        toast.success(linked === 1 ? 'Analisi creata e evento associato' : `Analisi creata e ${linked} eventi associati`)
+      }
+      if (analysisSourceEventIds.some((id) => selectedIds.has(id))) clearSelection()
       setAnalysisFormOpen(false)
-      setAnalysisSourceEventId(null)
+      setAnalysisSourceEventIds([])
       setAnalysisInitialValues(undefined)
     },
     onError: (error: Error) => {
@@ -1015,7 +1066,7 @@ function AlarmEventsPageContent() {
         onOpenChange={(open) => {
           setAnalysisFormOpen(open)
           if (!open) {
-            setAnalysisSourceEventId(null)
+            setAnalysisSourceEventIds([])
             setAnalysisInitialValues(undefined)
           }
         }}
@@ -1073,10 +1124,11 @@ function AlarmEventsPageContent() {
       <SelectionToolbar
         selectedCount={selectedCount}
         selectionLinkState={selectionLinkState}
+        onBulkCreate={handleBulkCreateAnalysis}
         onBulkIgnore={() => setBulkIgnoreOpen(true)}
         onBulkAssociate={() => setBulkAssociateOpen(true)}
         onBulkUnlink={() => setBulkUnlinkOpen(true)}
-        canBulkAssociate={canBulkAssociate}
+        isSameAlarmSelection={isSameAlarmSelection}
         onClearSelection={clearSelection}
         canWriteAnalysis={canWriteAnalysis}
       />

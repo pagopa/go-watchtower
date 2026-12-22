@@ -5,7 +5,7 @@ import { useForm, Controller, useFieldArray, useWatch, type Control, type FieldE
 import { useSession } from 'next-auth/react'
 import { useQuery } from '@tanstack/react-query'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Bell, CheckSquare, FileSearch, Loader2, type LucideIcon } from 'lucide-react'
+import { AlertTriangle, Bell, CheckSquare, FileSearch, Loader2, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -76,6 +76,10 @@ import { IgnoredAlarmWarningBanner } from './ignored-alarm-warning'
 export type { AnalysisFormData }
 
 const NO_VALUE = '__none__'
+
+function isSameName(a: string, b: string): boolean {
+  return a.trim().toLowerCase() === b.trim().toLowerCase()
+}
 
 // --- Section component ---
 
@@ -241,6 +245,7 @@ export function AnalysisFormDialog({
   const isOperatorLocked = availableUsers.length <= 1
 
   const lastAlarmAutoFilledRef = useRef(false)
+  const suggestedRunbookRef = useRef<string | undefined>(undefined)
 
   const {
     register,
@@ -360,11 +365,30 @@ export function AnalysisFormDialog({
   const watchedIgnoreReasonCode = watch('ignoreReasonCode')
   const watchedAlarmId = watch('alarmId')
   const watchedEnvironmentId = watch('environmentId')
+  const watchedRunbookId = watch('runbookId')
   const watchedLinks = useWatch({ control, name: 'links' })
   const watchedLinkUrls = useMemo(
     () => watchedLinks?.map((l) => l?.url ?? '') ?? [],
     [watchedLinks]
   )
+
+  const selectedAlarm = alarms?.find((a) => a.id === watchedAlarmId)
+  const selectedRunbook = runbooks?.find((rb) => rb.id === watchedRunbookId)
+  const runbookNameMismatch = !!selectedAlarm && !!selectedRunbook && !isSameName(selectedRunbook.name, selectedAlarm.name)
+
+  // Runbook to preselect on create: the one linked to the alarm, otherwise the one with the same name.
+  const suggestedRunbookId = !editItem && selectedAlarm
+    ? selectedAlarm.runbookId ?? runbooks?.find((rb) => isSameName(rb.name, selectedAlarm.name))?.id
+    : undefined
+
+  useEffect(() => {
+    if (!open || editItem) return
+    // Without a suggestion, clear only a runbook that was preselected here, never a manual choice.
+    if (suggestedRunbookId || getValues('runbookId') === suggestedRunbookRef.current) {
+      setValue('runbookId', suggestedRunbookId)
+    }
+    suggestedRunbookRef.current = suggestedRunbookId
+  }, [open, editItem, suggestedRunbookId, getValues, setValue])
 
   // Find the selected ignore reason to get its detailsSchema
   const selectedIgnoreReason = ignoreReasons?.find((r) => r.code === watchedIgnoreReasonCode)
@@ -488,11 +512,6 @@ export function AnalysisFormDialog({
                 errors={errors}
                 disabled={isPending}
                 alarms={alarms}
-                onAlarmChange={(alarm) => {
-                  if (!editItem && alarm.runbookId) {
-                    setValue('runbookId', alarm.runbookId)
-                  }
-                }}
               />
 
               <OccurrencesField
@@ -710,6 +729,12 @@ export function AnalysisFormDialog({
                     />
                   )}
                 />
+                {runbookNameMismatch && (
+                  <p className="flex items-center gap-1.5 text-sm text-amber-600 dark:text-amber-400">
+                    <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                    Il runbook selezionato non ha lo stesso nome dell&apos;allarme.
+                  </p>
+                )}
               </div>
 
               {/* Azioni Finali */}

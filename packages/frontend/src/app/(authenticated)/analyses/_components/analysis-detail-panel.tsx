@@ -486,7 +486,7 @@ function TrackingEntryCard({
             : <Copy className="h-3.5 w-3.5" />}
         </button>
         {entry.errorCode && (
-          <Badge variant="destructive" className="shrink-0 text-xs">
+          <Badge variant="destructive" className="max-w-[50%] shrink-0 break-all rounded-xl text-xs">
             {entry.errorCode}
           </Badge>
         )}

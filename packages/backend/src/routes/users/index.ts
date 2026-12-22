@@ -3,7 +3,6 @@ import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import {
   prisma,
   SystemComponent,
-  PermissionScope,
   AuthProvider,
   type User,
   type Role,
@@ -29,7 +28,7 @@ import { hashPassword } from "../../utils/password.js";
 import { buildDiff } from "../../services/system-event.service.js";
 import { SystemEventActions, SystemEventResources } from "@go-watchtower/shared";
 import { HttpError } from "../../utils/http-errors.js";
-import { fromJsonOr } from "../../utils/json-cast.js";
+import { fromJsonOr, toJsonInput } from "../../utils/json-cast.js";
 import type { UserPreferences } from "@go-watchtower/shared";
 import {
   UserResponseSchema,
@@ -170,40 +169,49 @@ export async function userRoutes(fastify: FastifyInstance): Promise<void> {
     },
     async (request, reply) => {
       try {
-        const user = await prisma.user.findUnique({
-          where: { id: request.user.userId },
-          select: { preferences: true },
-        });
-
-        if (!user) {
-          return HttpError.notFound(reply, "User");
-        }
-
-        const current = fromJsonOr<UserPreferences>(user.preferences, {});
+        const { userId } = request.user;
         const incoming = request.body as Record<string, unknown>;
 
-        // Deep merge: top-level keys are merged, nested objects are merged one level deep
-        const merged: Record<string, unknown> = { ...current };
-        for (const [key, value] of Object.entries(incoming)) {
-          if (
-            value !== null &&
-            typeof value === "object" &&
-            !Array.isArray(value) &&
-            typeof current[key] === "object" &&
-            current[key] !== null &&
-            !Array.isArray(current[key])
-          ) {
-            merged[key] = { ...(current[key] as Record<string, unknown>), ...(value as Record<string, unknown>) };
-          } else {
-            merged[key] = value;
-          }
-        }
+        const updated = await prisma.$transaction(async (tx) => {
+          // Lock the row: concurrent requests would otherwise merge into the same
+          // starting value and the last one would discard the others' changes.
+          await tx.$queryRaw`SELECT 1 FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
 
-        const updated = await prisma.user.update({
-          where: { id: request.user.userId },
-          data: { preferences: merged as object },
-          select: { preferences: true },
+          const user = await tx.user.findUnique({
+            where: { id: userId },
+            select: { preferences: true },
+          });
+          if (!user) return null;
+
+          const current = fromJsonOr<UserPreferences>(user.preferences, {});
+
+          // Deep merge: top-level keys are merged, nested objects are merged one level deep
+          const merged: Record<string, unknown> = { ...current };
+          for (const [key, value] of Object.entries(incoming)) {
+            if (
+              value !== null &&
+              typeof value === "object" &&
+              !Array.isArray(value) &&
+              typeof current[key] === "object" &&
+              current[key] !== null &&
+              !Array.isArray(current[key])
+            ) {
+              merged[key] = { ...(current[key] as Record<string, unknown>), ...(value as Record<string, unknown>) };
+            } else {
+              merged[key] = value;
+            }
+          }
+
+          return tx.user.update({
+            where: { id: userId },
+            data: { preferences: toJsonInput(merged) },
+            select: { preferences: true },
+          });
         });
+
+        if (!updated) {
+          return HttpError.notFound(reply, "User");
+        }
 
         reply.send(fromJsonOr<UserPreferences>(updated.preferences, {}));
       } catch (error) {
@@ -689,7 +697,7 @@ export async function userRoutes(fastify: FastifyInstance): Promise<void> {
 
         const removed = await removeUserPermissionOverride(
           request.params.id,
-          request.params.resource as SystemComponent
+          request.params.resource
         );
 
         if (!removed) {
@@ -1023,10 +1031,10 @@ export async function userRoutes(fastify: FastifyInstance): Promise<void> {
         const role = await updateRolePermissions(
           request.params.id,
           request.body.permissions.map((p) => ({
-            resource: p.resource as SystemComponent,
-            canRead: p.canRead as PermissionScope,
-            canWrite: p.canWrite as PermissionScope,
-            canDelete: p.canDelete as PermissionScope,
+            resource: p.resource,
+            canRead: p.canRead,
+            canWrite: p.canWrite,
+            canDelete: p.canDelete,
           }))
         );
         invalidateAllPermissionCaches();

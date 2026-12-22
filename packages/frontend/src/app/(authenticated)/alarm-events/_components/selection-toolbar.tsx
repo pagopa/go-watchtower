@@ -1,6 +1,6 @@
 'use client'
 
-import { AlertTriangle, Ban, ChevronDown, Link2, Unlink, X } from 'lucide-react'
+import { AlertTriangle, Ban, ChevronDown, Link2, Plus, Unlink, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -14,10 +14,11 @@ type SelectionLinkState = 'all-unlinked' | 'all-linked' | 'mixed' | 'empty'
 interface SelectionToolbarProps {
   selectedCount: number
   selectionLinkState: SelectionLinkState
+  onBulkCreate: () => void
   onBulkIgnore: () => void
   onBulkAssociate: () => void
   onBulkUnlink: () => void
-  canBulkAssociate: boolean
+  isSameAlarmSelection: boolean
   onClearSelection: () => void
   canWriteAnalysis: boolean
 }
@@ -25,14 +26,19 @@ interface SelectionToolbarProps {
 export function SelectionToolbar({
   selectedCount,
   selectionLinkState,
+  onBulkCreate,
   onBulkIgnore,
   onBulkAssociate,
   onBulkUnlink,
-  canBulkAssociate,
+  isSameAlarmSelection,
   onClearSelection,
   canWriteAnalysis,
 }: SelectionToolbarProps) {
   if (selectedCount === 0) return null
+
+  const sameAlarmHint = isSameAlarmSelection
+    ? undefined
+    : 'Tutti gli eventi devono avere lo stesso nome, prodotto e ambiente'
 
   return (
     <div
@@ -60,17 +66,15 @@ export function SelectionToolbar({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="center" side="top" sideOffset={8}>
+              <DropdownMenuItem onClick={onBulkCreate} disabled={!isSameAlarmSelection} title={sameAlarmHint}>
+                <Plus className="mr-2 h-3.5 w-3.5" />
+                Crea nuova analisi
+              </DropdownMenuItem>
               <DropdownMenuItem onClick={onBulkIgnore}>
                 <Ban className="mr-2 h-3.5 w-3.5" />
                 Crea analisi da ignorare
               </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={onBulkAssociate}
-                disabled={!canBulkAssociate}
-                title={canBulkAssociate
-                  ? undefined
-                  : 'Tutti gli eventi devono avere lo stesso nome, prodotto e ambiente'}
-              >
+              <DropdownMenuItem onClick={onBulkAssociate} disabled={!isSameAlarmSelection} title={sameAlarmHint}>
                 <Link2 className="mr-2 h-3.5 w-3.5" />
                 Associa ad analisi esistente
               </DropdownMenuItem>

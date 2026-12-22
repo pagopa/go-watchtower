@@ -34,21 +34,6 @@ export const trackingRules: ValidationRule[] = [
       a.trackingIds.every((t) => t.errorDetail && t.errorDetail.trim() !== ''),
   },
   {
-    id: 'DUPLICATE_TRACKING_ERROR_CODE',
-    severity: 'warning',
-    weight: 1,
-    message: 'Sono presenti ID di tracciamento con codice errore duplicato',
-    appliesTo: (a) =>
-      a.trackingIds.length > 1 &&
-      a.trackingIds.some((t) => t.errorCode && t.errorCode.trim() !== ''),
-    validate: (a) => {
-      const codes = a.trackingIds
-        .map((t) => t.errorCode)
-        .filter((c): c is string => c != null && c.trim() !== '');
-      return new Set(codes).size === codes.length;
-    },
-  },
-  {
     id: 'TRACKING_TIMESTAMP_FUTURE',
     severity: 'warning',
     weight: 1,

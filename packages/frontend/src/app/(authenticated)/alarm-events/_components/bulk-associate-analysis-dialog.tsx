@@ -413,7 +413,7 @@ export function BulkAssociateAnalysisDialog({
             </div>
 
             <div className="flex-1 overflow-y-auto px-2 py-2">
-              {analysesQuery.isLoading ? (
+              {analysesQuery.isFetching ? (
                 <AnalysisListSkeleton />
               ) : analysesQuery.isError ? (
                 <div className="flex flex-col items-center gap-1.5 py-10 text-center px-4">

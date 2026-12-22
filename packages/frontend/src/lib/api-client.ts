@@ -100,6 +100,17 @@ function buildUrl(endpoint: string, params?: Record<string, string | number | bo
   return url
 }
 
+/**
+ * Wraps a request body as base64url. Analyses contain free text copied from logs, which
+ * the production WAF may mistake for an attack (e.g. "%2e%2e/"). URL or JSON escapes are
+ * not enough, since the WAF decodes them. The backend unwraps it in its `decodeBody` hook.
+ */
+function encodeBody(data: unknown): { encoded: string } {
+  const bytes = new TextEncoder().encode(JSON.stringify(data))
+  const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('')
+  return { encoded: btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') }
+}
+
 async function doFetch(
   url: string,
   accessToken: string,
@@ -1283,9 +1294,9 @@ export const api = {
   getAnalysis: (productId: string, id: string) =>
     request<AlarmAnalysis>(`/api/products/${productId}/analyses/${id}`),
   createAnalysis: (productId: string, data: CreateAlarmAnalysisData) =>
-    request<AlarmAnalysis>(`/api/products/${productId}/analyses`, { method: 'POST', body: data }),
+    request<AlarmAnalysis>(`/api/products/${productId}/analyses`, { method: 'POST', body: encodeBody(data) }),
   updateAnalysis: (productId: string, id: string, data: UpdateAlarmAnalysisData) =>
-    request<AlarmAnalysis>(`/api/products/${productId}/analyses/${id}`, { method: 'PUT', body: data }),
+    request<AlarmAnalysis>(`/api/products/${productId}/analyses/${id}`, { method: 'PUT', body: encodeBody(data) }),
   deleteAnalysis: (productId: string, id: string) =>
     request<{ message: string }>(`/api/products/${productId}/analyses/${id}`, { method: 'DELETE' }),
   getAnalysisStats: (filters?: AnalysisStatsFilters) =>
@@ -1383,8 +1394,9 @@ export const api = {
 
   // User Preferences
   getMyPreferences: () => request<UserPreferences>('/api/users/me/preferences'),
+  // keepalive: lets a save triggered by a page refresh complete after the page unloads
   updateMyPreferences: (data: Partial<UserPreferences>) =>
-    request<UserPreferences>('/api/users/me/preferences', { method: 'PATCH', body: data }),
+    request<UserPreferences>('/api/users/me/preferences', { method: 'PATCH', body: data, keepalive: true }),
 
   // Permissions
   getMyPermissions: async () => {
