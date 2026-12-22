@@ -47,7 +47,7 @@ function TabCount({ count }: { count: number | undefined }) {
   return (
     <span
       className={cn(
-        'ml-auto min-w-5 rounded-full px-1.5 text-[10px] font-semibold tabular-nums text-center leading-5',
+        'ml-auto min-w-5 rounded-full px-1.5 text-[12px] font-semibold tabular-nums text-center leading-5',
         count != null && count > 0
           ? 'bg-primary/10 text-primary'
           : 'bg-muted/80 text-muted-foreground/40',

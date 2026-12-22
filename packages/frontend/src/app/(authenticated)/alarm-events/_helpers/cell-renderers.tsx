@@ -38,27 +38,27 @@ export const AlarmEventCell = memo(function AlarmEventCell({
     case 'tipo':
       return isOnCall
         ? (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded bg-rose-500 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded bg-rose-500 px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide text-white">
             <PhoneCall className="h-2.5 w-2.5" />
             {event.priority.label}
           </span>
         )
         : event.priority.rank > 0
           ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded bg-amber-500 px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide text-white">
               <AlertTriangle className="h-2.5 w-2.5" />
               {event.priority.label}
             </span>
           )
           : isIgnored
             ? (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded border border-dashed border-muted-foreground/30 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground/60">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded border border-dashed border-muted-foreground/30 px-1.5 py-0.5 text-[12px] uppercase tracking-wide text-muted-foreground/60">
                 <EyeOff className="h-2.5 w-2.5" />
                 ignorabile
               </span>
             )
             : (
-              <span className="inline-flex items-center rounded border border-border/50 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground/50">
+              <span className="inline-flex items-center rounded border border-border/50 px-1.5 py-0.5 text-[12px] uppercase tracking-wide text-muted-foreground/50">
                 normale
               </span>
             )

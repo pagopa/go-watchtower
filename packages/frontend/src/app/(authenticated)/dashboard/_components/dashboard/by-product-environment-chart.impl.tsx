@@ -54,7 +54,7 @@ const ByProductEnvironmentChart = memo(function ByProductEnvironmentChart({ data
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={chartData}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="product" tick={{ fontSize: 12 }} />
+            <XAxis dataKey="product" tick={{ fontSize: 14 }} />
             <YAxis allowDecimals={false} />
             <RechartsTooltip />
             <Legend />

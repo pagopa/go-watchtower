@@ -43,7 +43,7 @@ const OperatorBreakdownChart = memo(function OperatorBreakdownChart({ data }: Pr
               type="category"
               dataKey="name"
               width={120}
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 14 }}
             />
             <RechartsTooltip />
             <Bar dataKey="Analisi" fill="hsl(var(--chart-3, 30 80% 55%))" name="Analisi" />

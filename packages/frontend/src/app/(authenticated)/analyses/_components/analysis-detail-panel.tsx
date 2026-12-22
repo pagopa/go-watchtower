@@ -285,7 +285,7 @@ function SectionHeader({
         {label}
       </span>
       {count != null && (
-        <span className="rounded-full bg-muted px-1.5 text-[10px] font-semibold tabular-nums leading-5 text-muted-foreground">
+        <span className="rounded-full bg-muted px-1.5 text-[12px] font-semibold tabular-nums leading-5 text-muted-foreground">
           {count}
         </span>
       )}
@@ -308,7 +308,7 @@ function Field({
       <dt className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground/60">
         {label}
       </dt>
-      <dd className="text-[15px] font-medium text-foreground">{children}</dd>
+      <dd className="text-[17px] font-medium text-foreground">{children}</dd>
     </div>
   )
 }
@@ -379,7 +379,7 @@ function DateCopyButton({ isoStr, formatted }: { isoStr: string; formatted: stri
             onClick={() => copy(isoStr, 'iso')}
             className="flex w-full flex-col px-3 py-2.5 text-left transition-colors hover:bg-muted"
           >
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">ISO 8601</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider text-muted-foreground/60">ISO 8601</span>
             <span className="mt-0.5 font-mono text-xs text-foreground/80 truncate">{isoStr}</span>
           </button>
           <div className="h-px bg-border" />
@@ -388,7 +388,7 @@ function DateCopyButton({ isoStr, formatted }: { isoStr: string; formatted: stri
             onClick={() => copy(formatted, 'std')}
             className="flex w-full flex-col px-3 py-2.5 text-left transition-colors hover:bg-muted"
           >
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">Standard</span>
+            <span className="text-[12px] font-semibold uppercase tracking-wider text-muted-foreground/60">Standard</span>
             <span className="mt-0.5 font-mono text-xs text-foreground/80">{formatted}</span>
           </button>
         </div>
@@ -412,7 +412,7 @@ function AnalysisDateField({ isoStr }: { isoStr: string }) {
     <div className="space-y-1.5">
       <div className="flex items-center gap-1.5">
         <span className="font-mono text-sm">{rome}</span>
-        <span className="rounded bg-muted px-1.5 py-px text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
+        <span className="rounded bg-muted px-1.5 py-px text-[12px] font-bold uppercase tracking-wider text-muted-foreground/60">
           Roma
         </span>
         <DateCopyButton isoStr={isoStr} formatted={rome} />
@@ -420,7 +420,7 @@ function AnalysisDateField({ isoStr }: { isoStr: string }) {
       </div>
       <div className="flex items-center gap-1.5">
         <span className="font-mono text-sm text-muted-foreground">{utc}</span>
-        <span className="rounded bg-muted px-1.5 py-px text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
+        <span className="rounded bg-muted px-1.5 py-px text-[12px] font-bold uppercase tracking-wider text-muted-foreground/60">
           UTC
         </span>
         <DateCopyButton isoStr={isoStr} formatted={utc} />
@@ -438,14 +438,14 @@ function AlarmTimestamp({ isoStr }: { isoStr: string }) {
     <div className="space-y-1.5">
       <div className="flex items-center gap-1.5">
         <span className="font-mono text-sm">{utc}</span>
-        <span className="rounded bg-muted px-1.5 py-px text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
+        <span className="rounded bg-muted px-1.5 py-px text-[12px] font-bold uppercase tracking-wider text-muted-foreground/60">
           UTC
         </span>
         <DateCopyButton isoStr={isoStr} formatted={utc} />
       </div>
       <div className="flex items-center gap-1.5">
         <span className="font-mono text-sm text-muted-foreground">{rome}</span>
-        <span className="rounded bg-muted px-1.5 py-px text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
+        <span className="rounded bg-muted px-1.5 py-px text-[12px] font-bold uppercase tracking-wider text-muted-foreground/60">
           Roma
         </span>
         <DateCopyButton isoStr={isoStr} formatted={rome} />
@@ -718,7 +718,7 @@ export function AnalysisDetailPanel({
                   {ANALYSIS_TYPE_LABELS[analysis.analysisType]}
                 </Badge>
                 {analysis.isOnCall && (
-                  <span className="inline-flex items-center rounded-full border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+                  <span className="inline-flex items-center rounded-full border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 text-[13px] font-medium text-amber-600 dark:text-amber-400">
                     Reperibilità
                   </span>
                 )}
@@ -812,7 +812,7 @@ export function AnalysisDetailPanel({
                       </span>
                       <span className="text-xs text-muted-foreground">Integrità</span>
                       {validation.issues.length > 0 && (
-                        <span className="ml-auto shrink-0 text-[11px] text-muted-foreground/60">
+                        <span className="ml-auto shrink-0 text-[13px] text-muted-foreground/60">
                           {validation.errors.length > 0 && (
                             <span className="text-red-500">{validation.errors.length} err</span>
                           )}
@@ -854,7 +854,7 @@ export function AnalysisDetailPanel({
                         {quality.score}/10
                       </span>
                       <span className="text-xs text-muted-foreground">Qualità</span>
-                      <span className="ml-auto shrink-0 text-[11px] text-muted-foreground/60">
+                      <span className="ml-auto shrink-0 text-[13px] text-muted-foreground/60">
                         {quality.satisfiedCount}/{quality.totalApplicable} criteri
                       </span>
                     </div>
@@ -893,7 +893,7 @@ export function AnalysisDetailPanel({
 
                     {/* Problems */}
                     <div className="space-y-2">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+                      <p className="text-[12px] font-bold uppercase tracking-widest text-muted-foreground/60">
                         Problemi
                       </p>
                       {validation.issues.length === 0 ? (
@@ -929,7 +929,7 @@ export function AnalysisDetailPanel({
 
                     {/* Quality criteria */}
                     <div className="space-y-1.5">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+                      <p className="text-[12px] font-bold uppercase tracking-widest text-muted-foreground/60">
                         Qualità documentazione
                       </p>
                       {quality.satisfied.map((s) => (
@@ -944,7 +944,7 @@ export function AnalysisDetailPanel({
                           <div className="min-w-0">
                             <p className="text-xs text-muted-foreground">{imp.label}</p>
                             {imp.hint && (
-                              <p className="text-[11px] text-muted-foreground/50">{imp.hint}</p>
+                              <p className="text-[13px] text-muted-foreground/50">{imp.hint}</p>
                             )}
                           </div>
                         </div>
@@ -1060,7 +1060,7 @@ export function AnalysisDetailPanel({
                           className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2.5 py-1 text-sm font-medium"
                         >
                           {ms.name}
-                          <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">{ms.type.name}</span>
+                          <span className="rounded bg-muted px-1.5 py-0.5 text-[12px] text-muted-foreground">{ms.type.name}</span>
                         </span>
                       ))}
                     </dd>
@@ -1139,7 +1139,7 @@ export function AnalysisDetailPanel({
                           <ExternalLink className="h-3.5 w-3.5 text-muted-foreground/40 transition-colors group-hover:text-primary" />
                         </a>
                       ) : (
-                        <span className="inline-flex items-center gap-2 text-[15px] font-medium">
+                        <span className="inline-flex items-center gap-2 text-[17px] font-medium">
                           {analysis.runbook?.name}
                           {analysis.runbook?.status === 'DRAFT' && (
                             <Badge variant="secondary" className="text-xs">Bozza</Badge>

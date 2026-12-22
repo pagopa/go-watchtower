@@ -430,7 +430,7 @@ export function UserDetailPage() {
                     <div className="w-40 shrink-0 pl-3">
                       <span className="text-sm font-medium">{RESOURCE_LABELS[resource] ?? resource}</span>
                       {hasOverride && (
-                        <div className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-primary/70">
+                        <div className="mt-0.5 text-[12px] font-medium uppercase tracking-wider text-primary/70">
                           override
                         </div>
                       )}
@@ -463,7 +463,7 @@ export function UserDetailPage() {
                                 <SelectContent>
                                   <SelectItem value="inherit" className="text-xs">
                                     <span className="text-muted-foreground">Eredita dal ruolo</span>
-                                    <span className="ml-1 text-[10px] text-muted-foreground/60">({PERMISSION_SCOPE_LABELS[roleValue]})</span>
+                                    <span className="ml-1 text-[12px] text-muted-foreground/60">({PERMISSION_SCOPE_LABELS[roleValue]})</span>
                                   </SelectItem>
                                   <SelectItem value="NONE" className="text-xs">Nessuno (NONE)</SelectItem>
                                   <SelectItem value="OWN" className="text-xs">Solo propri (OWN)</SelectItem>
@@ -473,7 +473,7 @@ export function UserDetailPage() {
                             ) : (
                               <ScopeBadge scope={effectiveValue} />
                             )}
-                            <span className="text-[10px] text-muted-foreground/60 tabular-nums">
+                            <span className="text-[12px] text-muted-foreground/60 tabular-nums">
                               ruolo: {PERMISSION_SCOPE_LABELS[roleValue]}
                             </span>
                           </div>

@@ -152,7 +152,7 @@ export function NotificationCategoryToggle({
                   )}
                 </span>
                 <span className="flex-1 text-sm">{level.label}</span>
-                <span className="text-[10px] uppercase tracking-wide text-muted-foreground">{level.code}</span>
+                <span className="text-[12px] uppercase tracking-wide text-muted-foreground">{level.code}</span>
               </span>
             </DropdownMenuItem>
           )
@@ -177,7 +177,7 @@ export function NotificationCategoryToggle({
                   : 'bg-muted-foreground/40')
             }
           />
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-[13px] text-muted-foreground">
             {permission === 'granted'
               ? 'Browser: autorizzate'
               : permission === 'denied'

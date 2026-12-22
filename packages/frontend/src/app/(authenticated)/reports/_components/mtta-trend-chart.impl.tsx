@@ -82,19 +82,19 @@ const MttaTrendChart = memo(function MttaTrendChart({ data, granularity }: Props
         <ResponsiveContainer width="100%" height={350}>
           <ComposedChart data={chartData}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="period" tick={{ fontSize: 11 }} />
+            <XAxis dataKey="period" tick={{ fontSize: 13 }} />
             <YAxis
               yAxisId="time"
               allowDecimals
-              tick={{ fontSize: 11 }}
-              label={{ value: 'Ore', angle: -90, position: 'insideLeft', style: { fontSize: 11 } }}
+              tick={{ fontSize: 13 }}
+              label={{ value: 'Ore', angle: -90, position: 'insideLeft', style: { fontSize: 13 } }}
             />
             <YAxis
               yAxisId="count"
               orientation="right"
               allowDecimals={false}
-              tick={{ fontSize: 11 }}
-              label={{ value: 'Eventi', angle: 90, position: 'insideRight', style: { fontSize: 11 } }}
+              tick={{ fontSize: 13 }}
+              label={{ value: 'Eventi', angle: 90, position: 'insideRight', style: { fontSize: 13 } }}
             />
             <RechartsTooltip content={<CustomTooltip />} />
             <Legend />

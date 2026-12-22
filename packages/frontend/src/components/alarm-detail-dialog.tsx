@@ -68,7 +68,7 @@ export function AlarmDetailDialog({ open, onClose, alarm }: AlarmDetailDialogPro
 
             {/* Description */}
             <div>
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+              <p className="mb-2 text-[12px] font-bold uppercase tracking-widest text-muted-foreground/50">
                 Descrizione
               </p>
               {alarm.description ? (
@@ -85,7 +85,7 @@ export function AlarmDetailDialog({ open, onClose, alarm }: AlarmDetailDialogPro
             {/* Runbook */}
             {alarm.runbook ? (
               <div>
-                <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                <p className="mb-2 text-[12px] font-bold uppercase tracking-widest text-muted-foreground/50">
                   Runbook
                 </p>
                 <div className="flex items-center gap-3 rounded-lg border border-border/60 bg-muted/30 px-3.5 py-2.5">
@@ -108,7 +108,7 @@ export function AlarmDetailDialog({ open, onClose, alarm }: AlarmDetailDialogPro
               </div>
             ) : (
               <div>
-                <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                <p className="mb-2 text-[12px] font-bold uppercase tracking-widest text-muted-foreground/50">
                   Runbook
                 </p>
                 <p className="text-sm italic text-muted-foreground/45">Nessun runbook associato.</p>
@@ -122,7 +122,7 @@ export function AlarmDetailDialog({ open, onClose, alarm }: AlarmDetailDialogPro
         {alarm && (alarm.createdAt || alarm.id) && (
           <div className="space-y-1 border-t border-border/50 bg-muted/20 px-6 py-3">
             {alarm.createdAt && (
-              <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground/50">
+              <div className="flex items-center gap-1.5 text-[13px] text-muted-foreground/50">
                 <Clock className="h-3 w-3 shrink-0" />
                 <span>
                   Creato il {fmtDate(alarm.createdAt)}
@@ -132,7 +132,7 @@ export function AlarmDetailDialog({ open, onClose, alarm }: AlarmDetailDialogPro
                 </span>
               </div>
             )}
-            <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground/35">
+            <div className="flex items-center gap-1.5 text-[12px] text-muted-foreground/35">
               <Hash className="h-2.5 w-2.5 shrink-0" />
               <span className="break-all font-mono">{alarm.id}</span>
             </div>

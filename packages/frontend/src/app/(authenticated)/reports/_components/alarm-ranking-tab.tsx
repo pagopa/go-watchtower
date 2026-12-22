@@ -248,7 +248,7 @@ export function AlarmRankingTab({ products }: AlarmRankingTabProps) {
   return (
     <div className="space-y-4">
       <div className="rounded-lg border p-4">
-        <div className="grid gap-4 lg:grid-cols-[minmax(260px,1.2fr)_minmax(220px,0.8fr)_minmax(220px,1fr)_minmax(260px,1.2fr)_auto]">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-[minmax(310px,1.2fr)_minmax(180px,0.8fr)_minmax(180px,1fr)_minmax(200px,1.2fr)_auto]">
           <div className="space-y-1.5">
             <Label className="text-xs text-muted-foreground">Periodo</Label>
             <div className="flex items-center gap-2">

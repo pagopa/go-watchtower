@@ -170,7 +170,7 @@ function LoginFormContent() {
             </div>
             <div className="flex flex-col items-center gap-2.5">
               <p
-                className="font-mono text-[10px] tracking-[0.35em] uppercase"
+                className="font-mono text-[12px] tracking-[0.35em] uppercase"
                 style={{ color: 'rgba(99,170,255,0.5)' }}
               >
                 PagoPa · GO Team
@@ -196,7 +196,7 @@ function LoginFormContent() {
 
           {/* Bottom note */}
           <div className="absolute bottom-7 left-0 right-0 flex justify-center">
-            <p className="font-mono text-[11px] tracking-[0.2em]"
+            <p className="font-mono text-[13px] tracking-[0.2em]"
               style={{ color: 'rgba(100,116,139,0.45)' }}>
               solo account @pagopa.it
             </p>

@@ -81,7 +81,7 @@ function ConstraintCard({ c }: { c: TimeConstraint }) {
               {h.start}–{h.end}
             </span>
           ))}
-          <span className="text-[10px] text-muted-foreground/50 self-center">UTC</span>
+          <span className="text-[12px] text-muted-foreground/50 self-center">UTC</span>
         </div>
       </div>
     )
@@ -144,7 +144,7 @@ function ConstraintSection({
               )}
             >
               {constraints.length > 1 && (
-                <span className="absolute left-3 top-3 text-[10px] font-bold tabular-nums text-muted-foreground/40">
+                <span className="absolute left-3 top-3 text-[12px] font-bold tabular-nums text-muted-foreground/40">
                   {i + 1}
                 </span>
               )}
@@ -193,7 +193,7 @@ export function IgnoredAlarmDetailsDialog({ ignoredAlarm, open, onOpenChange }: 
           {/* Identity card */}
           <div className="grid gap-4 rounded-xl border border-border bg-muted/20 px-5 py-4 sm:grid-cols-2">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50 mb-1">
+              <p className="text-[12px] font-semibold uppercase tracking-widest text-muted-foreground/50 mb-1">
                 Allarme
               </p>
               <p className="text-sm font-semibold leading-snug break-all text-foreground">
@@ -201,14 +201,14 @@ export function IgnoredAlarmDetailsDialog({ ignoredAlarm, open, onOpenChange }: 
               </p>
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50 mb-1">
+              <p className="text-[12px] font-semibold uppercase tracking-widest text-muted-foreground/50 mb-1">
                 Ambiente
               </p>
               <p className="text-sm font-medium">{ignoredAlarm.environment.name}</p>
             </div>
             {ignoredAlarm.reason && (
               <div className="sm:col-span-2">
-                <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50 mb-1">
+                <p className="text-[12px] font-semibold uppercase tracking-widest text-muted-foreground/50 mb-1">
                   Motivazione
                 </p>
                 <p className="text-sm text-muted-foreground leading-relaxed">

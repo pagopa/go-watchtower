@@ -216,7 +216,7 @@ export function UsersPage() {
           <SortButton columnKey="roleName" sortConfig={sortConfig} onSort={requestSort} className="w-28">
             Ruolo
           </SortButton>
-          <SortButton columnKey="provider" sortConfig={sortConfig} onSort={requestSort} className="w-20">
+          <SortButton columnKey="provider" sortConfig={sortConfig} onSort={requestSort} className="w-36">
             Provider
           </SortButton>
           <SortButton columnKey="isActive" sortConfig={sortConfig} onSort={requestSort} className="w-20">
@@ -298,7 +298,7 @@ export function UsersPage() {
                 </div>
 
                 {/* Provider */}
-                <div className="hidden w-20 md:block">
+                <div className="hidden w-36 md:block">
                   <span className="text-xs text-muted-foreground">
                     {AUTH_PROVIDER_LABELS[user.provider as AuthProvider] ?? user.provider}
                   </span>

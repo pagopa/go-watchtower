@@ -502,7 +502,7 @@ function PriorityMultiSelect({
           {selected.length === 0 ? 'Tutte le priority' : `${selected.length} selezionate`}
         </span>
         {selected.length > 0 ? (
-          <span className="ml-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground">
+          <span className="ml-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
             {selected.length}
           </span>
         ) : (
@@ -539,7 +539,7 @@ function PriorityMultiSelect({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm text-foreground">{level.label}</div>
-                  <div className="truncate text-[11px] uppercase tracking-wide text-muted-foreground/60">{level.code}</div>
+                  <div className="truncate text-[13px] uppercase tracking-wide text-muted-foreground/60">{level.code}</div>
                 </div>
               </button>
             ))}
@@ -626,7 +626,7 @@ function EnvironmentMultiSelect({
             : `${selected.length} ${selected.length === 1 ? 'ambiente' : 'ambienti'}`}
         </span>
         {selected.length > 0 && selected.length < totalEnvCount ? (
-          <span className="ml-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground">
+          <span className="ml-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
             {selected.length}
           </span>
         ) : (

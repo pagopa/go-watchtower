@@ -49,7 +49,7 @@ const OccurrenceTrendChart = memo(function OccurrenceTrendChart({ data }: Props)
         <ResponsiveContainer width="100%" height={300}>
           <ComposedChart data={chartData}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="date" tick={{ fontSize: 11 }} />
+            <XAxis dataKey="date" tick={{ fontSize: 13 }} />
             <YAxis allowDecimals={false} />
             <RechartsTooltip />
             <Legend />

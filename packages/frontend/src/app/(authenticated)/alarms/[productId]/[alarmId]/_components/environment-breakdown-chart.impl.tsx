@@ -49,7 +49,7 @@ const EnvironmentBreakdownChart = memo(function EnvironmentBreakdownChart({ data
               type="category"
               dataKey="name"
               width={120}
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 14 }}
             />
             <RechartsTooltip />
             <Legend />

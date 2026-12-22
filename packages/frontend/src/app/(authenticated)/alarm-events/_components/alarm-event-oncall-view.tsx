@@ -260,11 +260,11 @@ export function OnCallNavigation({
           </Button>
         </div>
         {allDay ? (
-          <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-rose-600 dark:bg-rose-900/40 dark:text-rose-400">
+          <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-wider text-rose-600 dark:bg-rose-900/40 dark:text-rose-400">
             Reperibilità
           </span>
         ) : (
-          <span className="text-[10px] text-muted-foreground/60">
+          <span className="text-[12px] text-muted-foreground/60">
             {shortWeekday(prevDate)} {overnightStart} → {shortWeekday(referenceDate)} {workEnd}
           </span>
         )}

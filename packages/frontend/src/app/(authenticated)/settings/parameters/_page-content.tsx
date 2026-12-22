@@ -199,7 +199,7 @@ function WorkingHoursDialog({
 
           {/* Preview */}
           <div className="rounded-lg border bg-muted/30 px-3.5 py-3">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50 mb-1">
+            <p className="text-[12px] font-semibold uppercase tracking-widest text-muted-foreground/50 mb-1">
               Anteprima
             </p>
             <p className="font-mono text-sm font-medium">{previewText}</p>
@@ -623,9 +623,9 @@ function SettingCard({
         <div className={`w-[3px] shrink-0 self-stretch rounded-l-xl ${accent} opacity-40 group-hover:opacity-70 transition-opacity`} />
 
         {/* Content */}
-        <div className="flex flex-1 items-start justify-between gap-4 px-5 py-4 min-w-0">
+        <div className="flex flex-1 flex-wrap items-start justify-between gap-4 px-5 py-4 min-w-0">
           {/* Left: label + description + key */}
-          <div className="flex items-start gap-3 min-w-0 flex-1">
+          <div className="flex items-start gap-3 min-w-64 flex-1">
             <div className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${TYPE_DOT[setting.type] ?? 'bg-slate-400'}`} />
             <div className="min-w-0 flex-1 space-y-0.5">
               <p className="text-sm font-semibold leading-snug text-foreground">
@@ -636,7 +636,7 @@ function SettingCard({
                   {setting.description}
                 </p>
               )}
-              <p className="pt-1 font-mono text-[10px] text-muted-foreground/30 select-all">
+              <p className="pt-1 font-mono text-[12px] text-muted-foreground/30 select-all">
                 {setting.key}
               </p>
             </div>
@@ -738,7 +738,7 @@ function CategorySection({
           {meta.label}
         </h2>
         <div className="flex-1 border-t border-border/40" />
-        <span className="text-[10px] font-mono text-muted-foreground/40 tabular-nums">
+        <span className="text-[12px] font-mono text-muted-foreground/40 tabular-nums">
           {settings.length} {settings.length === 1 ? 'voce' : 'voci'}
         </span>
       </div>

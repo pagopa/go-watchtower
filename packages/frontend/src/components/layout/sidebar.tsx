@@ -362,7 +362,7 @@ export function Sidebar() {
               <div key={group.label}>
                 {/* Group label — hidden when collapsed */}
                 {!collapsed && (
-                  <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest text-sidebar-foreground/40 select-none">
+                  <p className="mb-1 px-3 text-[12px] font-semibold uppercase tracking-widest text-sidebar-foreground/40 select-none">
                     {group.label}
                   </p>
                 )}
@@ -386,7 +386,7 @@ export function Sidebar() {
                   <span className="text-sm font-bold tracking-tight text-sidebar-foreground/50">
                     W
                   </span>
-                  <span className="text-[9px] font-mono text-sidebar-foreground/25">
+                  <span className="text-[11px] font-mono text-sidebar-foreground/25">
                     {process.env.NEXT_PUBLIC_APP_VERSION}
                   </span>
                 </div>
@@ -400,13 +400,13 @@ export function Sidebar() {
             </Tooltip>
           ) : (
             <div className="select-none">
-              <p className="text-[13px] font-bold tracking-wide text-sidebar-foreground/50">
+              <p className="text-[15px] font-bold tracking-wide text-sidebar-foreground/50">
                 Watchtower
               </p>
-              <p className="mt-0.5 text-[11px] text-sidebar-foreground/30">
+              <p className="mt-0.5 text-[13px] text-sidebar-foreground/30">
                 v{process.env.NEXT_PUBLIC_APP_VERSION}
                 <span className="mx-1 text-sidebar-foreground/15">&middot;</span>
-                <span className="font-mono text-[10px]">{process.env.NEXT_PUBLIC_BUILD_ID}</span>
+                <span className="font-mono text-[12px]">{process.env.NEXT_PUBLIC_BUILD_ID}</span>
               </p>
             </div>
           )}

@@ -42,7 +42,7 @@ const OnCallTrendChart = memo(function OnCallTrendChart({ data }: OnCallTrendCha
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={chartData}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="month" tick={{ fontSize: 11 }} />
+            <XAxis dataKey="month" tick={{ fontSize: 13 }} />
             <YAxis allowDecimals={false} />
             <RechartsTooltip />
             <Legend />

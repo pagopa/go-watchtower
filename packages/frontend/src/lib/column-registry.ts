@@ -25,11 +25,11 @@ export const COLUMN_REGISTRY: Record<string, ColumnDef[]> = {
   alarmEvents: [
     { id: 'firedAt',      label: 'Data scatto',   locked: true,          defaultWidth: 186, minWidth: 130, sortKey: 'firedAt' },
     { id: 'tipo',         label: 'Priority',                             defaultWidth: 122, minWidth: 76 },
-    { id: 'link',         label: 'Allarme',                              defaultWidth: 80,  minWidth: 44 },
-    { id: 'analysis',     label: 'Analisi',                              defaultWidth: 80,  minWidth: 44 },
+    { id: 'link',         label: 'Allarme',                              defaultWidth: 92,  minWidth: 44 },
+    { id: 'analysis',     label: 'Analisi',                              defaultWidth: 92,  minWidth: 44 },
     { id: 'name',         label: 'Nome allarme',                         defaultWidth: 510, minWidth: 140 },
     { id: 'product',      label: 'Prodotto',                             defaultWidth: 116, minWidth: 80 },
-    { id: 'environment',  label: 'Ambiente',                             defaultWidth: 110, minWidth: 80 },
+    { id: 'environment',  label: 'Ambiente',                             defaultWidth: 130, minWidth: 80 },
     { id: 'alarm',        label: 'Allarme (testo)', defaultVisible: false, defaultWidth: 200, minWidth: 120 },
     { id: 'awsRegion',    label: 'Region AWS',    defaultVisible: false, defaultWidth: 130, minWidth: 90 },
     { id: 'awsAccountId', label: 'Account AWS',   defaultVisible: false, defaultWidth: 140, minWidth: 100 },
@@ -37,7 +37,7 @@ export const COLUMN_REGISTRY: Record<string, ColumnDef[]> = {
     { id: 'reason',       label: 'Ragione',        defaultVisible: false, defaultWidth: 200, minWidth: 120 },
   ],
   systemEvents: [
-    { id: 'quando',  label: 'Quando',     locked: true,          defaultWidth: 160, minWidth: 130, sortKey: 'createdAt' },
+    { id: 'quando',  label: 'Quando',     locked: true,          defaultWidth: 190, minWidth: 130, sortKey: 'createdAt' },
     { id: 'azione',  label: 'Azione',                            defaultWidth: 220, minWidth: 140 },
     { id: 'risorsa', label: 'Risorsa',                           defaultWidth: 260, minWidth: 140 },
     { id: 'utente',  label: 'Utente',                            defaultWidth: 180, minWidth: 100, sortKey: 'userLabel' },
@@ -45,10 +45,10 @@ export const COLUMN_REGISTRY: Record<string, ColumnDef[]> = {
   ],
   analyses: [
     // ── Default visible columns (in display order) ──────────────────────────
-    { id: 'analysisDate',    label: 'Data analisi',    locked: true,  defaultWidth: 155, minWidth: 100, sortKey: 'analysisDate' },
-    { id: 'occurrences',     label: 'Occorrenze',                     defaultWidth: 60,  minWidth: 44,  sortKey: 'occurrences' },
-    { id: 'alarm',           label: 'Allarme',                        defaultWidth: 465, minWidth: 100 },
-    { id: 'environment',     label: 'Ambiente',                       defaultWidth: 106, minWidth: 80 },
+    { id: 'analysisDate',    label: 'Data analisi',    locked: true,  defaultWidth: 176, minWidth: 100, sortKey: 'analysisDate' },
+    { id: 'occurrences',     label: 'Occorrenze',                     defaultWidth: 124, minWidth: 44,  sortKey: 'occurrences' },
+    { id: 'alarm',           label: 'Allarme',                        defaultWidth: 510, minWidth: 100 },
+    { id: 'environment',     label: 'Ambiente',                       defaultWidth: 130, minWidth: 80 },
     { id: 'status',          label: 'Stato',                          defaultWidth: 88,  minWidth: 44 },
     { id: 'analysisType',    label: 'Tipo',                           defaultWidth: 66,  minWidth: 44 },
     { id: 'operator',        label: 'Operatore',                      defaultWidth: 162, minWidth: 80 },

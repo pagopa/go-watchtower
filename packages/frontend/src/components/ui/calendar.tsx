@@ -153,7 +153,7 @@ function Calendar({
           nav: 'hidden',
           month_grid: 'w-full border-collapse space-y-1',
           weekdays: 'flex',
-          weekday: 'text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]',
+          weekday: 'text-muted-foreground rounded-md w-9 font-normal text-[0.925rem]',
           week: 'flex w-full mt-2',
           day: cn(
             'h-9 w-9 text-center text-sm p-0 relative',

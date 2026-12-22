@@ -67,10 +67,10 @@ function LinkedAnalysisSection({ analysisId, productId, eventId, eventName }: {
             </div>
           </Link>
           <div className="flex shrink-0 items-center gap-1.5">
-            <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+            <Badge variant="outline" className="text-[12px] px-1.5 py-0">
               {ANALYSIS_STATUS_LABELS[analysis.status]}
             </Badge>
-            <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+            <Badge variant="secondary" className="text-[12px] px-1.5 py-0">
               {ANALYSIS_TYPE_LABELS[analysis.analysisType]}
             </Badge>
             <button
@@ -136,7 +136,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
       <dt className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground/60">
         {label}
       </dt>
-      <dd className="text-[15px] font-medium text-foreground">{children}</dd>
+      <dd className="text-[17px] font-medium text-foreground">{children}</dd>
     </div>
   )
 }
@@ -190,14 +190,14 @@ function UtcTimestamp({ isoStr }: { isoStr: string }) {
     <span className="inline-flex flex-col gap-0.5">
       <span className="inline-flex items-center gap-1.5">
         <span className="font-mono text-sm">{utcFormatted}</span>
-        <span className="rounded bg-muted px-1.5 py-px text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
+        <span className="rounded bg-muted px-1.5 py-px text-[12px] font-bold uppercase tracking-wider text-muted-foreground/60">
           UTC
         </span>
         <CopyButton value={isoStr} title="Copia ISO 8601" />
       </span>
       <span className="inline-flex items-center gap-1.5">
         <span className="font-mono text-xs text-muted-foreground/60">{romeFormatted}</span>
-        <span className="rounded bg-muted px-1.5 py-px text-[10px] font-bold uppercase tracking-wider text-muted-foreground/40">
+        <span className="rounded bg-muted px-1.5 py-px text-[12px] font-bold uppercase tracking-wider text-muted-foreground/40">
           Roma
         </span>
       </span>
@@ -355,22 +355,22 @@ export function AlarmEventDetailPanel({
                   {event.environment.name}
                 </p>
                 {event.priority.countsAsOnCall ? (
-                  <span className="inline-flex items-center gap-1 rounded bg-rose-500 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                  <span className="inline-flex items-center gap-1 rounded bg-rose-500 px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide text-white">
                     <PhoneCall className="h-2.5 w-2.5" />
                     {event.priority.label}
                   </span>
                 ) : event.priority.rank > 0 ? (
-                  <span className="inline-flex items-center gap-1 rounded bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                  <span className="inline-flex items-center gap-1 rounded bg-amber-500 px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide text-white">
                     <AlertTriangle className="h-2.5 w-2.5" />
                     {event.priority.label}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center rounded border border-border/50 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground/50">
+                  <span className="inline-flex items-center rounded border border-border/50 px-1.5 py-0.5 text-[12px] uppercase tracking-wide text-muted-foreground/50">
                     {event.priority.label}
                   </span>
                 )}
                 {event.priority.ruleName && (
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-[13px] text-muted-foreground">
                     Regola: <span className="font-medium text-foreground/80">{event.priority.ruleName}</span>
                   </p>
                 )}
@@ -569,7 +569,7 @@ export function AlarmEventDetailPanel({
                     {' · '}
                     <UtcTimestamp isoStr={event.createdAt} />
                   </p>
-                  <p className="mt-1 font-mono text-[11px] text-muted-foreground/40 break-all">
+                  <p className="mt-1 font-mono text-[13px] text-muted-foreground/40 break-all">
                     ID: {event.id}
                   </p>
                 </div>

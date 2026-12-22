@@ -108,7 +108,7 @@ const GroupHeaderRow = forwardRef<HTMLTableRowElement, {
             }
           </span>
           <span className="text-sm font-medium truncate">{group.alarmName}</span>
-          <span className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${bucketCfg.countCls}`}>
+          <span className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[13px] font-semibold tabular-nums ${bucketCfg.countCls}`}>
             {group.events.length}
           </span>
         </div>

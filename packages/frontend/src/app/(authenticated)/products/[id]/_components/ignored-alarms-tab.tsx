@@ -169,7 +169,7 @@ function WeekdayPills({ activeDays }: { activeDays: number[] }) {
           <span
             key={WEEKDAY_LABELS[idx]}
             title={WEEKDAY_LABELS[idx]}
-            className={`inline-flex h-6 w-6 items-center justify-center rounded text-[10px] font-semibold transition-colors select-none ${
+            className={`inline-flex h-6 w-6 items-center justify-center rounded text-[12px] font-semibold transition-colors select-none ${
               isActive
                 ? 'bg-primary text-primary-foreground'
                 : 'bg-muted/60 text-muted-foreground/30'
@@ -192,7 +192,7 @@ function ConstraintRuleDisplay({ constraint, index }: { constraint: TimeConstrai
 
   return (
     <div className="rounded-md border border-border/50 bg-background px-3 py-2.5 space-y-2.5">
-      <span className="block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">
+      <span className="block text-[12px] font-semibold uppercase tracking-widest text-muted-foreground/50">
         Regola {index + 1}
       </span>
 
@@ -249,7 +249,7 @@ function ConstraintSection({
     <div className="space-y-2">
       <div className="flex items-center gap-1.5">
         <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${dotClass}`} />
-        <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/70">
+        <span className="text-[12px] font-semibold uppercase tracking-widest text-muted-foreground/70">
           {label}
         </span>
       </div>

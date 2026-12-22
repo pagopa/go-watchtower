@@ -240,7 +240,7 @@ export function ResourcesTab({ productId }: ResourcesTabProps) {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-medium truncate">{item.name}</p>
-                  <Badge variant="outline" className="text-[10px] shrink-0">{item.type.name}</Badge>
+                  <Badge variant="outline" className="text-[12px] shrink-0">{item.type.name}</Badge>
                 </div>
                 {item.description && (
                   <p className="mt-0.5 text-xs text-muted-foreground truncate">{item.description}</p>

@@ -64,7 +64,7 @@ function ScoreCard({
           {value}
         </span>
         {subtitle && (
-          <span className="text-[11px] text-muted-foreground/60 tabular-nums">{subtitle}</span>
+          <span className="text-[13px] text-muted-foreground/60 tabular-nums">{subtitle}</span>
         )}
       </div>
       <div className="space-y-1.5">

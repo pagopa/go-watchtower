@@ -276,7 +276,7 @@ export function BulkIgnoreDialog({
         {/* Data analisi + Motivo esclusione */}
         <div className="space-y-4 border-t pt-4">
           <div className="space-y-2">
-            <Label>Data analisi * <span className="text-[10px] font-medium text-muted-foreground/60 uppercase tracking-wide">ora Roma</span></Label>
+            <Label>Data analisi * <span className="text-[12px] font-medium text-muted-foreground/60 uppercase tracking-wide">ora Roma</span></Label>
             <DateTimePicker
               value={analysisDate}
               onChange={setAnalysisDate}

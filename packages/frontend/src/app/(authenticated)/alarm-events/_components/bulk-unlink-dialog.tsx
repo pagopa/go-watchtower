@@ -112,7 +112,7 @@ function AnalysisRow({
             <p className="text-sm font-medium leading-tight truncate group-hover:text-foreground transition-colors">
               {analysis.alarm.name}
             </p>
-            <div className="flex items-center gap-0 mt-0.5 text-[11px] text-muted-foreground leading-tight">
+            <div className="flex items-center gap-0 mt-0.5 text-[13px] text-muted-foreground leading-tight">
               <Calendar className="h-3 w-3 mr-1 shrink-0 opacity-40" />
               <span className="font-mono tabular-nums">{formatDateTimeRome(analysis.analysisDate)}</span>
               <span className="mx-1.5 opacity-25">|</span>
@@ -127,14 +127,14 @@ function AnalysisRow({
           {/* Status badge */}
           <Badge
             variant={ANALYSIS_STATUS_VARIANTS[analysis.status as AnalysisStatus]}
-            className="shrink-0 text-[9px] px-1.5 py-0 leading-relaxed"
+            className="shrink-0 text-[11px] px-1.5 py-0 leading-relaxed"
           >
             {ANALYSIS_STATUS_LABELS[analysis.status as AnalysisStatus]}
           </Badge>
 
           {/* Events count + expand chevron */}
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold tabular-nums text-primary-foreground">
+            <span className="inline-flex h-[20px] min-w-[20px] items-center justify-center rounded-full bg-primary px-1 text-[12px] font-bold tabular-nums text-primary-foreground">
               {group.events.length}
             </span>
             <ChevronDown className={cn(
@@ -150,7 +150,7 @@ function AnalysisRow({
         <div className="bg-muted/10">
           {/* Events sub-list */}
           <div className="border-t border-border/20 px-4 py-2 ml-10">
-            <p className="text-[10px] uppercase tracking-widest text-muted-foreground/40 font-medium mb-1.5">
+            <p className="text-[12px] uppercase tracking-widest text-muted-foreground/40 font-medium mb-1.5">
               Eventi da scollegare
             </p>
             <div className="space-y-0.5">
@@ -158,7 +158,7 @@ function AnalysisRow({
                 <div key={event.id} className="flex items-center gap-2.5 py-1">
                   <Clock className="h-3 w-3 shrink-0 text-muted-foreground/30" />
                   <span className="truncate text-xs text-foreground/80">{event.name}</span>
-                  <span className="ml-auto shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+                  <span className="ml-auto shrink-0 font-mono text-[13px] tabular-nums text-muted-foreground">
                     {formatDateTimeRome(event.firedAt)}
                   </span>
                 </div>
@@ -195,7 +195,7 @@ function AnalysisRow({
                 />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium leading-tight">Decrementa occorrenze</p>
-                  <p className="text-[12px] text-muted-foreground/60 mt-1 leading-relaxed">
+                  <p className="text-[14px] text-muted-foreground/60 mt-1 leading-relaxed">
                     {action.decrementOccurrences
                       ? "Il contatore verrà aggiornato dopo lo scollegamento."
                       : "Le occorrenze rimarranno invariate."}
@@ -216,7 +216,7 @@ function AnalysisRow({
               <div className="rounded-md border border-amber-300/60 bg-amber-50/60 px-3 py-2.5 dark:border-amber-800/30 dark:bg-amber-950/20">
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
-                  <p className="text-[12px] text-amber-700/80 dark:text-amber-400/70 leading-relaxed">
+                  <p className="text-[14px] text-amber-700/80 dark:text-amber-400/70 leading-relaxed">
                     Scollegando {group.events.length === 1 ? "l'evento" : `i ${group.events.length} eventi`} le
                     occorrenze scenderebbero a 0.
                     {canDelete
@@ -436,7 +436,7 @@ export function BulkUnlinkDialog({
 
         {/* ── List header ────────────────────────────────────────── */}
         {!isLoading && (
-          <div className="shrink-0 flex items-center gap-0 border-b bg-muted/15 text-[10px] uppercase tracking-widest text-muted-foreground/50 font-medium">
+          <div className="shrink-0 flex items-center gap-0 border-b bg-muted/15 text-[12px] uppercase tracking-widest text-muted-foreground/50 font-medium">
             <div className="w-10 shrink-0 text-center py-2">
               {hasDeletableGroups && (
                 <span title="Seleziona le analisi da eliminare">Elim.</span>

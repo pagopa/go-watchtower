@@ -303,7 +303,7 @@ function ResourceCell({ event }: { event: SystemEvent }) {
   return (
     <div className="space-y-0.5 min-w-0">
       {event.resource && (
-        <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/60 block">
+        <span className="text-[13px] font-medium uppercase tracking-wider text-muted-foreground/60 block">
           {SYSTEM_EVENT_RESOURCE_LABELS[event.resource as SystemEventResource] ?? event.resource}
         </span>
       )}
@@ -401,7 +401,7 @@ function ChangesTable({ changes }: { changes: Record<string, unknown> }) {
   if (hasDiffEntries) {
     return (
       <div className="space-y-1.5">
-        <p className="text-muted-foreground font-medium uppercase tracking-wider text-[10px]">Modifiche</p>
+        <p className="text-muted-foreground font-medium uppercase tracking-wider text-[12px]">Modifiche</p>
         <div className="rounded-lg border overflow-hidden">
           <table className="w-full text-xs">
             <thead>
@@ -446,7 +446,7 @@ function ChangesTable({ changes }: { changes: Record<string, unknown> }) {
   // All flat values — simple two-column table
   return (
     <div className="space-y-1.5">
-      <p className="text-muted-foreground font-medium uppercase tracking-wider text-[10px]">Modifiche</p>
+      <p className="text-muted-foreground font-medium uppercase tracking-wider text-[12px]">Modifiche</p>
       <div className="rounded-lg border overflow-hidden">
         <table className="w-full text-xs">
           <tbody>
@@ -474,7 +474,7 @@ function CreatedDetails({ created }: { created: Record<string, unknown> }) {
 
   return (
     <div className="space-y-1.5">
-      <p className="text-muted-foreground font-medium uppercase tracking-wider text-[10px]">Dettagli creazione</p>
+      <p className="text-muted-foreground font-medium uppercase tracking-wider text-[12px]">Dettagli creazione</p>
       <div className="rounded-lg border overflow-hidden">
         <table className="w-full text-xs">
           <tbody>
@@ -538,7 +538,7 @@ function MetaProperties({ meta }: { meta: Record<string, unknown> }) {
       {/* Inline diffs from previous{X}/new{X} pairs */}
       {diffs.length > 0 && (
         <div className="space-y-1.5">
-          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[10px]">Modifiche</p>
+          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[12px]">Modifiche</p>
           <div className="rounded-lg border overflow-hidden">
             <table className="w-full text-xs">
               <thead>
@@ -569,7 +569,7 @@ function MetaProperties({ meta }: { meta: Record<string, unknown> }) {
       {/* Remaining flat properties */}
       {rest.length > 0 && (
         <div className="space-y-1.5">
-          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[10px]">Proprietà</p>
+          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[12px]">Proprietà</p>
           <div className="rounded-lg border overflow-hidden">
             <table className="w-full text-xs">
               <tbody>
@@ -610,12 +610,12 @@ function MetadataPanel({ event }: { event: SystemEvent }) {
     <div className="border-t bg-muted/20 px-4 py-4 space-y-4 text-xs">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="rounded border bg-background px-3 py-2.5 space-y-1">
-          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[10px]">ID Evento</p>
+          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[12px]">ID Evento</p>
           <p className="font-mono text-xs break-all select-all leading-relaxed">{event.id}</p>
         </div>
 
         <div className="rounded border bg-background px-3 py-2.5 space-y-1">
-          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[10px]">ID Risorsa</p>
+          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[12px]">ID Risorsa</p>
           {event.resourceId ? (
             link ? (
               <Link
@@ -634,12 +634,12 @@ function MetadataPanel({ event }: { event: SystemEvent }) {
         </div>
 
         <div className="rounded border bg-background px-3 py-2.5 space-y-1">
-          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[10px]">IP Address</p>
+          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[12px]">IP Address</p>
           <p className="font-mono text-xs">{event.ipAddress ?? '—'}</p>
         </div>
 
         <div className="rounded border bg-background px-3 py-2.5 space-y-1">
-          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[10px]">User Agent</p>
+          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[12px]">User Agent</p>
           <p className="text-xs break-words leading-relaxed">{event.userAgent ?? '—'}</p>
         </div>
       </div>
@@ -660,16 +660,16 @@ function MetadataPanel({ event }: { event: SystemEvent }) {
       {/* Legacy diff format (before/after) fallback */}
       {!changes && hasLegacyDiff && (
         <div className="space-y-1.5">
-          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[10px]">Modifiche</p>
+          <p className="text-muted-foreground font-medium uppercase tracking-wider text-[12px]">Modifiche</p>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <p className="text-[10px] font-medium text-red-600 dark:text-red-400 uppercase tracking-wider">Prima</p>
+              <p className="text-[12px] font-medium text-red-600 dark:text-red-400 uppercase tracking-wider">Prima</p>
               <pre className="rounded border border-red-200/60 bg-red-500/5 p-2.5 font-mono text-xs overflow-x-auto dark:border-red-800/40">
                 {JSON.stringify(legacyDiff ? metaGet(meta, 'diff', 'before') : legacyBefore, null, 2)}
               </pre>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Dopo</p>
+              <p className="text-[12px] font-medium text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Dopo</p>
               <pre className="rounded border border-emerald-200/60 bg-emerald-500/5 p-2.5 font-mono text-xs overflow-x-auto dark:border-emerald-800/40">
                 {JSON.stringify(legacyDiff ? metaGet(meta, 'diff', 'after') : legacyAfter, null, 2)}
               </pre>
@@ -683,7 +683,7 @@ function MetadataPanel({ event }: { event: SystemEvent }) {
           <button
             type="button"
             onClick={() => setJsonOpen((o) => !o)}
-            className="flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground hover:text-foreground uppercase tracking-wider transition-colors"
+            className="flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground hover:text-foreground uppercase tracking-wider transition-colors"
           >
             {jsonOpen ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
             JSON completo
@@ -769,7 +769,7 @@ function ActionMultiSelect({
             : `${selected.length} ${selected.length === 1 ? 'azione' : 'azioni'}`}
         </span>
         {selected.length > 0 ? (
-          <span className="ml-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground">
+          <span className="ml-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
             {selected.length}
           </span>
         ) : (
@@ -1015,7 +1015,7 @@ export function SystemEventsPage() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-[repeat(4,minmax(0,1fr))_230px_230px]">
           {/* Action multiselect */}
           <div className="space-y-1.5">
             <Label className="text-sm text-muted-foreground">Azione</Label>

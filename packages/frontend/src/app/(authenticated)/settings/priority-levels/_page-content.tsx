@@ -244,7 +244,7 @@ function PriorityColorCombobox({
       </Popover>
 
       {hasCustomToken && (
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-[13px] text-muted-foreground">
           Token colore corrente personalizzato: <span className="font-mono">{value}</span>.
           Scegli un preset solo se vuoi sostituirlo.
         </p>
@@ -422,7 +422,7 @@ function PriorityPreviewStrip({
         />
       </div>
 
-      <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-muted-foreground">
+      <div className="mt-2 flex flex-wrap gap-2 text-[13px] text-muted-foreground">
         <span className="rounded-md border bg-background px-2 py-1 font-mono">
           colore: {normalizedColor || 'default'}
         </span>
@@ -888,7 +888,7 @@ export function PriorityLevelsPage() {
                           icon={level.icon}
                           muted={!level.isActive}
                         />
-                        <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                        <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[12px] text-muted-foreground">
                           {level.code}
                         </span>
                       </div>

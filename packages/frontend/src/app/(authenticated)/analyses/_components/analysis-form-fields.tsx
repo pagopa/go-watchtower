@@ -37,10 +37,10 @@ function getFieldError(errors: FieldErrors, arrayName: string, index: number, fi
 function TzCompanion({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center gap-1.5 pl-0.5 pt-0.5">
-      <span className="rounded bg-muted px-1 py-px text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60">
+      <span className="rounded bg-muted px-1 py-px text-[11px] font-bold uppercase tracking-wider text-muted-foreground/60">
         {label}
       </span>
-      <span className="font-mono text-[11px] text-muted-foreground/70">{value}</span>
+      <span className="font-mono text-[13px] text-muted-foreground/70">{value}</span>
     </div>
   )
 }
@@ -234,7 +234,7 @@ export function FirstAlarmField({ control, errors, disabled, onAutoFill, showNow
     <div className="space-y-2">
       <div className="flex items-center gap-1.5">
         <Label>Primo allarme *</Label>
-        <span className="text-[10px] font-medium text-muted-foreground/60 uppercase tracking-wide">UTC</span>
+        <span className="text-[12px] font-medium text-muted-foreground/60 uppercase tracking-wide">UTC</span>
         <FieldHint text={<>Inserisci la data/ora in UTC. Puoi incollare date in vari formati: <span className="font-mono">28/02/2026 08:00</span>, <span className="font-mono">28/02/2026 08.00.55</span>, oppure ISO come <span className="font-mono">2026-02-28T08:00:55Z</span>. Se &quot;Ultimo allarme&quot; è vuoto, viene compilato automaticamente con lo stesso valore.</>} />
       </div>
       <Controller
@@ -284,7 +284,7 @@ export function LastAlarmField({ control, errors, disabled, dateError }: LastAla
     <div className="space-y-2">
       <div className="flex items-center gap-1.5">
         <Label>Ultimo allarme *</Label>
-        <span className="text-[10px] font-medium text-muted-foreground/60 uppercase tracking-wide">UTC</span>
+        <span className="text-[12px] font-medium text-muted-foreground/60 uppercase tracking-wide">UTC</span>
         <FieldHint text={<>Inserisci la data/ora in UTC. Puoi incollare date in vari formati: <span className="font-mono">28/02/2026 08:00</span>, <span className="font-mono">28/02/2026 08.00.55</span>, oppure ISO. Deve essere uguale o successivo al primo allarme.</>} />
       </div>
       <Controller
@@ -345,7 +345,7 @@ export function AnalysisDateField({ control, errors, disabled, dateError }: Anal
             <>
               <div className="flex items-center gap-1.5">
                 <Label>Data analisi *</Label>
-                <span className="text-[10px] font-medium text-muted-foreground/60 uppercase tracking-wide">ora Roma</span>
+                <span className="text-[12px] font-medium text-muted-foreground/60 uppercase tracking-wide">ora Roma</span>
                 <FieldHint text={<>Inserisci la data/ora nel fuso orario di Roma (Europe/Rome). Puoi incollare date in vari formati: <span className="font-mono">28/02/2026 08:00</span>, <span className="font-mono">28/02/2026 08.00.55</span>, oppure ISO. Usa il pulsante orologio per impostare data e ora corrente.</>} />
               </div>
               <div>
@@ -588,7 +588,7 @@ export function TrackingIdsField({ fields, append, remove, register, errors, dis
       {fields.map((field, index) => (
         <div key={field.id} className="overflow-hidden rounded-lg border border-blue-200/60 dark:border-blue-500/20">
           <div className="flex items-center gap-2 border-b border-blue-200/50 bg-blue-50/80 px-3 py-2 dark:border-blue-500/15 dark:bg-blue-950/20">
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-500/15 text-[10px] font-bold text-blue-600 dark:text-blue-400">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-500/15 text-[12px] font-bold text-blue-600 dark:text-blue-400">
               {index + 1}
             </span>
             <span className="text-xs font-medium text-blue-700 dark:text-blue-400">
@@ -684,7 +684,7 @@ export function LinksField({ fields, append, remove, register, errors, linkUrlVa
                 Link #{index + 1}
               </span>
               {linkType && (
-                <span className="rounded bg-secondary px-1.5 py-px text-[10px] font-medium text-secondary-foreground">
+                <span className="rounded bg-secondary px-1.5 py-px text-[12px] font-medium text-secondary-foreground">
                   {linkType}
                 </span>
               )}

@@ -93,7 +93,7 @@ export const AnalysisCell = memo(function AnalysisCell({ columnId, analysis }: A
           {analysis.resources.map(r => (
             <span key={r.id} className="inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-xs font-medium text-foreground/75">
               {r.name}
-              <span className="rounded bg-muted px-1 py-px text-[10px] text-muted-foreground">{r.type.name}</span>
+              <span className="rounded bg-muted px-1 py-px text-[12px] text-muted-foreground">{r.type.name}</span>
             </span>
           ))}
         </span>

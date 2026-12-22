@@ -59,7 +59,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <h1 className="text-xl font-bold tracking-wide leading-none">Watchtower</h1>
             {process.env.NEXT_PUBLIC_APP_ENV && (
-              <span className="rounded bg-orange-500 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-white tracking-wider">
+              <span className="rounded bg-orange-500 px-1.5 py-0.5 text-[12px] font-bold uppercase leading-none text-white tracking-wider">
                 {process.env.NEXT_PUBLIC_APP_ENV}
               </span>
             )}

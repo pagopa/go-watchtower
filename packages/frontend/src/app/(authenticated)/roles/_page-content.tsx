@@ -658,12 +658,12 @@ export function RolesPage() {
                       </span>
                       <div className="flex items-center gap-1.5 shrink-0 ml-2">
                         {role.isDefault && (
-                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 gap-0.5">
+                          <Badge variant="outline" className="text-[12px] px-1.5 py-0 gap-0.5">
                             <Star className="h-2.5 w-2.5" />
                             Default
                           </Badge>
                         )}
-                        <Badge variant="secondary" className="text-[10px] px-1.5 py-0 gap-0.5">
+                        <Badge variant="secondary" className="text-[12px] px-1.5 py-0 gap-0.5">
                           <Users className="h-2.5 w-2.5" />
                           {role._count.users}
                         </Badge>

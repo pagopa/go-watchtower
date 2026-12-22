@@ -481,7 +481,7 @@ export function PriorityRulesTab({ productId }: PriorityRulesTabProps) {
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-medium">{rule.name}</span>
-                    <span className={`inline-flex items-center rounded border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${getPriorityBadgeClass(rule.priority.color)}`}>
+                    <span className={`inline-flex items-center rounded border px-2 py-0.5 text-[12px] font-bold uppercase tracking-wide ${getPriorityBadgeClass(rule.priority.color)}`}>
                       {rule.priority.label}
                     </span>
                     {rule.environment && (
@@ -706,7 +706,7 @@ function ConstraintCard({ label, constraints }: { label: string; constraints: Ti
 
   return (
     <div className="rounded-md border border-border/50 bg-background px-3 py-2.5 space-y-2">
-      <span className="block text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60">{label}</span>
+      <span className="block text-[12px] font-semibold uppercase tracking-widest text-muted-foreground/60">{label}</span>
       {constraints.map((constraint, index) => (
         <div key={index} className="rounded-md border border-border/40 p-2 space-y-1.5">
           {(constraint.periods ?? []).map((period) => (
@@ -720,14 +720,14 @@ function ConstraintCard({ label, constraints }: { label: string; constraints: Ti
           {(constraint.weekdays ?? []).length > 0 && (
             <div className="flex flex-wrap gap-1">
               {constraint.weekdays!.map((day) => (
-                <span key={day} className="inline-flex items-center rounded bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">
+                <span key={day} className="inline-flex items-center rounded bg-muted px-2 py-0.5 text-[12px] text-muted-foreground">
                   {WEEKDAY_LABELS[day]}
                 </span>
               ))}
             </div>
           )}
           {(constraint.hours ?? []).map((hours) => (
-            <span key={`${hours.start}-${hours.end}`} className="inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 text-[10px] text-muted-foreground mr-1">
+            <span key={`${hours.start}-${hours.end}`} className="inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 text-[12px] text-muted-foreground mr-1">
               <Clock className="h-2.5 w-2.5" />
               {hours.start}–{hours.end}
             </span>

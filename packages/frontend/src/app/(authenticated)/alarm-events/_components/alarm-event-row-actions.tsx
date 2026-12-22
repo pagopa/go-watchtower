@@ -50,7 +50,7 @@ export const AlarmEventRowActions = memo(function AlarmEventRowActions({
         <DropdownMenuContent align="end" onCloseAutoFocus={(e) => e.preventDefault()}>
           {hasAnalysisActions && (
             <>
-              <DropdownMenuLabel className="text-[10px] uppercase tracking-wider text-muted-foreground/60">
+              <DropdownMenuLabel className="text-[12px] uppercase tracking-wider text-muted-foreground/60">
                 Analisi
               </DropdownMenuLabel>
               {isLinked ? (

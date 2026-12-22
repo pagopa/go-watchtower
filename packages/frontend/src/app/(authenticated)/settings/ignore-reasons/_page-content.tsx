@@ -86,12 +86,12 @@ function SchemaPreview({ schema }: { schema: IgnoreReasonDetailsSchema | null })
         <div className="ml-4 space-y-0.5">
           {fields.map(([key, def]) => (
             <div key={key} className="flex items-center gap-1.5 text-xs">
-              <span className="font-mono text-[10px] rounded bg-muted px-1 py-0.5 text-foreground/60">
+              <span className="font-mono text-[12px] rounded bg-muted px-1 py-0.5 text-foreground/60">
                 {key}
               </span>
               <span className="text-muted-foreground">{def.title}</span>
               {required.includes(key) && (
-                <span className="text-[9px] uppercase tracking-wide font-bold text-destructive/60">req</span>
+                <span className="text-[11px] uppercase tracking-wide font-bold text-destructive/60">req</span>
               )}
             </div>
           ))}
@@ -285,7 +285,7 @@ function ReasonDialog({
               <div className="space-y-1.5">
                 <Label htmlFor="ir-code">
                   Codice *
-                  <span className="ml-1.5 text-[10px] font-normal text-muted-foreground/60 uppercase tracking-wide">MAIUSCOLO_UNDERSCORE</span>
+                  <span className="ml-1.5 text-[12px] font-normal text-muted-foreground/60 uppercase tracking-wide">MAIUSCOLO_UNDERSCORE</span>
                 </Label>
                 <Input
                   id="ir-code"
@@ -408,7 +408,7 @@ export function IgnoreReasonsPage() {
           </div>
           <div className="text-sm text-muted-foreground">
             Codici disponibili per le analisi di tipo{' '}
-            <Badge variant="secondary" className="text-[11px] font-mono">IGNORABLE</Badge>.
+            <Badge variant="secondary" className="text-[13px] font-mono">IGNORABLE</Badge>.
             {' '}Ogni motivo può definire uno schema JSON per raccogliere dettagli specifici.
           </div>
         </div>

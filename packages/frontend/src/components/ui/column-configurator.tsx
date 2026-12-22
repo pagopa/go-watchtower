@@ -188,7 +188,7 @@ export function ColumnConfigurator({
                     >
                       {col.label}
                       {isRenamed && (
-                        <span className="ml-1 text-[10px] text-primary/60">✎</span>
+                        <span className="ml-1 text-[12px] text-primary/60">✎</span>
                       )}
                     </span>
                   )}

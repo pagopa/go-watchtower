@@ -39,7 +39,7 @@ const ByOperatorChart = memo(function ByOperatorChart({ data }: ByOperatorChartP
               type="category"
               dataKey="operatorName"
               width={120}
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 14 }}
             />
             <RechartsTooltip />
             <Bar dataKey="count" fill={CHART_COLORS[0]} name="Analisi" />

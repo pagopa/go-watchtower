@@ -55,7 +55,7 @@ function KpiCard({ label, value, subtitle, icon: Icon, color }: {
         <p className="text-xs text-muted-foreground leading-none truncate">{label}</p>
         <p className="text-lg font-semibold tabular-nums leading-tight mt-0.5">{value}</p>
         {subtitle && (
-          <p className="text-[11px] text-muted-foreground leading-none mt-0.5">{subtitle}</p>
+          <p className="text-[13px] text-muted-foreground leading-none mt-0.5">{subtitle}</p>
         )}
       </div>
     </div>
@@ -342,13 +342,13 @@ export function YearlySummaryTab({ products }: YearlySummaryTabProps) {
                         </th>
                         <th
                           colSpan={7}
-                          className="px-3 py-1.5 text-center text-[11px] font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400 border-x border-amber-200/40 dark:border-amber-800/30 bg-amber-500/[0.04]"
+                          className="px-3 py-1.5 text-center text-[13px] font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400 border-x border-amber-200/40 dark:border-amber-800/30 bg-amber-500/[0.04]"
                         >
                           Produzione
                         </th>
                         <th
                           colSpan={7}
-                          className="px-3 py-1.5 text-center text-[11px] font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400 border-l-2 border-border border-r border-sky-200/40 dark:border-sky-800/30 bg-sky-500/[0.04]"
+                          className="px-3 py-1.5 text-center text-[13px] font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400 border-l-2 border-border border-r border-sky-200/40 dark:border-sky-800/30 bg-sky-500/[0.04]"
                         >
                           Tutti gli ambienti
                         </th>
@@ -362,7 +362,7 @@ export function YearlySummaryTab({ products }: YearlySummaryTabProps) {
                         <th colSpan={3} className="px-2 py-1 text-center bg-muted/30 border-x border-border/30">
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70 cursor-help border-b border-dotted border-muted-foreground/20">
+                              <span className="text-[12px] font-semibold uppercase tracking-wider text-muted-foreground/70 cursor-help border-b border-dotted border-muted-foreground/20">
                                 Analisi
                               </span>
                             </TooltipTrigger>
@@ -387,7 +387,7 @@ export function YearlySummaryTab({ products }: YearlySummaryTabProps) {
                         <th colSpan={3} className="px-2 py-1 text-center bg-muted/30 border-x border-border/30">
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70 cursor-help border-b border-dotted border-muted-foreground/20">
+                              <span className="text-[12px] font-semibold uppercase tracking-wider text-muted-foreground/70 cursor-help border-b border-dotted border-muted-foreground/20">
                                 Analisi
                               </span>
                             </TooltipTrigger>
@@ -537,7 +537,7 @@ function HeaderCell({ children, tip, muted, className, rowSpan, subtitle }: {
         </TooltipContent>
       </Tooltip>
       {subtitle && (
-        <div className="text-[10px] font-normal text-muted-foreground/50 leading-tight mt-0.5">{subtitle}</div>
+        <div className="text-[12px] font-normal text-muted-foreground/50 leading-tight mt-0.5">{subtitle}</div>
       )}
     </th>
   )
@@ -566,7 +566,7 @@ function MonthRow({ m, isCurrentMonth, isFutureMonth }: {
       )}>
         <span className="flex items-center gap-2">
           <span className={cn(
-            'inline-block w-5 text-center text-[11px] tabular-nums font-normal text-muted-foreground/60',
+            'inline-block w-7 text-center text-[13px] tabular-nums font-normal text-muted-foreground/60',
           )}>
             {MONTH_SHORT_NAMES[m.month - 1]}
           </span>

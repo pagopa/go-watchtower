@@ -487,7 +487,7 @@ export function EnvironmentsTab({ productId }: EnvironmentsTabProps) {
                   {...register('onCallAlarmPattern')}
                   disabled={isMutating}
                 />
-                <p className="text-[11px] text-muted-foreground/70">
+                <p className="text-[13px] text-muted-foreground/70">
                   Regex per identificare allarmi di reperibilità urgenti. Le righe corrispondenti vengono evidenziate nella lista.
                 </p>
               </div>

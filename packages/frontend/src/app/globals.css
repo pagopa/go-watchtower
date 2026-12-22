@@ -9,6 +9,24 @@
   /* Font families */
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 
+  /* Text scale: Tailwind defaults + 2px, because Figtree looks smaller than system fonts */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: calc(1.125 / 0.875);
+  --text-sm: 1rem;
+  --text-sm--line-height: calc(1.375 / 1);
+  --text-base: 1.125rem;
+  --text-base--line-height: calc(1.625 / 1.125);
+  --text-lg: 1.25rem;
+  --text-lg--line-height: calc(1.875 / 1.25);
+  --text-xl: 1.375rem;
+  --text-xl--line-height: calc(1.875 / 1.375);
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: calc(2.125 / 1.625);
+  --text-3xl: 2rem;
+  --text-3xl--line-height: calc(2.375 / 2);
+  --text-4xl: 2.375rem;
+  --text-4xl--line-height: calc(2.625 / 2.375);
+
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -131,6 +149,7 @@
 
   body {
     @apply bg-background text-foreground;
+    font-size: var(--text-base);
   }
 }
 

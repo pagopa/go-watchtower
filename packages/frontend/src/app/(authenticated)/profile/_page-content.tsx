@@ -147,10 +147,10 @@ function ColumnSettingsDetail({
       <div className="overflow-hidden rounded-lg border border-border">
         {/* Table header */}
         <div className="grid grid-cols-[2rem_1fr_6rem_6rem] gap-0 border-b bg-muted/40">
-          <div className="px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">#</div>
-          <div className="px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">Colonna</div>
-          <div className="px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">Visibilità</div>
-          <div className="px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">Larghezza</div>
+          <div className="px-3 py-2 text-[12px] font-semibold uppercase tracking-wider text-muted-foreground/60">#</div>
+          <div className="px-3 py-2 text-[12px] font-semibold uppercase tracking-wider text-muted-foreground/60">Colonna</div>
+          <div className="px-3 py-2 text-[12px] font-semibold uppercase tracking-wider text-muted-foreground/60">Visibilità</div>
+          <div className="px-3 py-2 text-[12px] font-semibold uppercase tracking-wider text-muted-foreground/60">Larghezza</div>
         </div>
 
         {/* Rows */}
@@ -184,12 +184,12 @@ function ColumnSettingsDetail({
                       <span className="truncate text-xs font-semibold text-amber-700 dark:text-amber-400">
                         {col.currentLabel}
                       </span>
-                      <span className="shrink-0 text-[10px] text-muted-foreground/50">
+                      <span className="shrink-0 text-[12px] text-muted-foreground/50">
                         ← {col.def.label}
                       </span>
                       <button
                         onClick={() => onResetRename(col.def.id)}
-                        className="shrink-0 rounded px-1 py-px text-[10px] text-muted-foreground/50 hover:bg-muted hover:text-foreground"
+                        className="shrink-0 rounded px-1 py-px text-[12px] text-muted-foreground/50 hover:bg-muted hover:text-foreground"
                         title="Ripristina nome originale"
                       >
                         ripristina
@@ -233,12 +233,12 @@ function ColumnSettingsDetail({
                     <span className="font-mono text-xs font-semibold text-amber-700 dark:text-amber-400">
                       {col.customWidth}px
                     </span>
-                    <span className="text-[10px] text-muted-foreground/40">
+                    <span className="text-[12px] text-muted-foreground/40">
                       /{col.def.defaultWidth}
                     </span>
                     <button
                       onClick={() => onResetWidth(col.def.id)}
-                      className="rounded px-1 py-px text-[10px] text-muted-foreground/40 hover:bg-muted hover:text-foreground"
+                      className="rounded px-1 py-px text-[12px] text-muted-foreground/40 hover:bg-muted hover:text-foreground"
                       title="Ripristina larghezza default"
                     >
                       ×
@@ -830,7 +830,7 @@ export function ProfilePageContent() {
               </span>
               {notifPermission === 'granted' && (
                 <button
-                  className="shrink-0 rounded px-2 py-0.5 text-[11px] font-medium hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                  className="shrink-0 rounded px-2 py-0.5 text-[13px] font-medium hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                   onClick={() => {
                     new Notification('Watchtower — Test notifica', {
                       body: 'Le notifiche browser funzionano correttamente.',
@@ -844,7 +844,7 @@ export function ProfilePageContent() {
               )}
               {notifPermission === 'denied' && (
                 <button
-                  className="shrink-0 rounded px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400 hover:bg-amber-500/10 transition-colors"
+                  className="shrink-0 rounded px-2 py-0.5 text-[13px] font-semibold text-amber-700 dark:text-amber-400 hover:bg-amber-500/10 transition-colors"
                   onClick={requestNotifPermission}
                 >
                   Richiedi permesso
@@ -852,7 +852,7 @@ export function ProfilePageContent() {
               )}
               {notifPermission === 'default' && (
                 <button
-                  className="shrink-0 rounded px-2 py-0.5 text-[11px] font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                  className="shrink-0 rounded px-2 py-0.5 text-[13px] font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                   onClick={requestNotifPermission}
                 >
                   Richiedi permesso
@@ -866,7 +866,7 @@ export function ProfilePageContent() {
         {notifEnabled && (
           <div className="mt-5 space-y-4">
             <div>
-              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground/50">
+              <p className="mb-2.5 text-[13px] font-semibold uppercase tracking-widest text-muted-foreground/50">
                 Allarmi scattati
               </p>
               <div className="space-y-1">
@@ -962,7 +962,7 @@ export function ProfilePageContent() {
                         {LIST_LABELS[listKey] ?? listKey}
                       </span>
                       {overrideCount > 0 && (
-                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-900/40 dark:text-amber-400">
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[12px] font-semibold text-amber-700 dark:bg-amber-900/40 dark:text-amber-400">
                           {overrideCount} personalizzate
                         </span>
                       )}

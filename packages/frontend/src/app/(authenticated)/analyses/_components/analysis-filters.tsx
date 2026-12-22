@@ -616,7 +616,7 @@ export function AnalysisFilters({
               <Settings2 className="h-3.5 w-3.5" />
               <span>Filtri avanzati</span>
               {advancedFilterCount > 0 && (
-                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium text-primary-foreground">
+                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[12px] font-medium text-primary-foreground">
                   {advancedFilterCount}
                 </span>
               )}
