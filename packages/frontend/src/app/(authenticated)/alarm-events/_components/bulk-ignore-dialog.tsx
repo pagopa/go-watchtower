@@ -172,8 +172,7 @@ export function BulkIgnoreDialog({
       if (!ignoreReasonCode) throw new Error('Seleziona un motivo di esclusione')
 
       // Read form values at submission time
-      const formValues = getValues()
-      const details = formValues && Object.keys(formValues).length > 0 ? formValues : null
+      const details: Record<string, unknown> | null = getValues('ignoreDetails') ?? null
 
       const results: { row: GroupedAlarmRow; analysisId: string }[] = []
 

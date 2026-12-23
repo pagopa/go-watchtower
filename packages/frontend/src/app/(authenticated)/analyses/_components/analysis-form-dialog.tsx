@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useForm, Controller, useFieldArray, useWatch, type Control, type FieldErrors, type FieldValues, type Resolver, type UseFormRegister } from 'react-hook-form'
 import { useSession } from 'next-auth/react'
 import { useQuery } from '@tanstack/react-query'
+import { toast } from 'sonner'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { AlertTriangle, Bell, CheckSquare, FileSearch, Loader2, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -436,6 +437,10 @@ export function AnalysisFormDialog({
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           setError(`ignoreDetails.${field}` as any, { message: issue.message })
         }
+        // The fields are far above the save button: bring the first invalid one into view.
+        const firstIssue = result.error.issues[0]
+        toast.error(firstIssue?.message)
+        document.getElementById(`ignoreDetails.${String(firstIssue?.path[0])}`)?.focus()
         return
       }
     }
