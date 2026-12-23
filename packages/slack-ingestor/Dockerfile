@@ -1,4 +1,4 @@
-FROM public.ecr.aws/lambda/nodejs:26-arm64 AS builder
+FROM public.ecr.aws/lambda/nodejs:26-arm64@sha256:7198edb3b7dd894798e42a8b772b811b0d974b38d7cc13ef6e7ac702af1826c5 AS builder
 
 # Install pnpm
 RUN npm install -g pnpm@latest
@@ -28,7 +28,7 @@ RUN pnpm --filter @go-watchtower/slack-ingestor build
 RUN pnpm --filter @go-watchtower/slack-ingestor deploy /deploy --prod --legacy
 
 # --- Runtime image ---
-FROM public.ecr.aws/lambda/nodejs:26-arm64
+FROM public.ecr.aws/lambda/nodejs:26-arm64@sha256:7198edb3b7dd894798e42a8b772b811b0d974b38d7cc13ef6e7ac702af1826c5
 
 WORKDIR ${LAMBDA_TASK_ROOT}
 
